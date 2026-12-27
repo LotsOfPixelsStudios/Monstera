@@ -2,7 +2,7 @@ plugins {
     kotlin("jvm") version "2.5.0"
     `maven-publish`
     `java-library`
-    id("org.jreleaser") version "1.17.0"
+    id("org.jreleaser") version "1.27.0"
 }
 
 group = "com.lotsofpixelsstudios"
@@ -12,21 +12,21 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
 
     // https://mvnrepository.com/artifact/com.google.code.gson/gson
-    implementation(group = "com.google.code.gson", name = "gson", version = "2.12.1")
+    implementation(group = "com.google.code.gson", name = "gson", version = "2.15.0")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
 
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 
     // https://mvnrepository.com/artifact/ch.qos.logback/logback-classic
-    implementation("ch.qos.logback:logback-classic:1.5.18")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
     // https://mvnrepository.com/artifact/org.slf4j/slf4j-api
-    implementation("org.slf4j:slf4j-api:2.0.17")
+    implementation("org.slf4j:slf4j-api:2.0.20")
 
     //test
     testImplementation(kotlin("test"))
     implementation(group = "org.skyscreamer", name = "jsonassert", version = "1.5.3")
 
-    testImplementation("org.jsoup:jsoup:1.19.1")
+    testImplementation("org.jsoup:jsoup:1.24.1")
 }
 
 java {
