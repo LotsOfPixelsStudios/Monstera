@@ -76,4 +76,52 @@ class BehNearestAttackableTarget : MonsteraRawFile() {
     @SerializedName("target_search_height")
     @Expose
     var targetSearchHeight: Number? = null
+
+    /**
+     * If true, this entity can attack its owner.
+     */
+    @SerializedName("attack_owner")
+    @Expose
+    var attackOwner: Boolean? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Allows the actor to be set to persist upon targeting a player
+     */
+    @SerializedName("set_persistent")
+    @Expose
+    var setPersistent: Boolean? = null
+
+    /**
+     * Probability (0.0 to 1.0) that this entity will accept a found target. Checked each time a valid
+     * target is found during scanning.
+     */
+    @SerializedName("target_acquisition_probability")
+    @Expose
+    var targetAcquisitionProbability: Number? = null
+
+    /**
+     * Multiplied with the target's armor coverage percentage to modify "max_dist" when detecting an
+     * invisible target.
+     */
+    @SerializedName("target_invisible_multiplier")
+    @Expose
+    var targetInvisibleMultiplier: Number? = null
+
+    /**
+     * Multiplied with the target type's "max_dist" when trying to detect a sneaking target.
+     */
+    @SerializedName("target_sneak_visibility_multiplier")
+    @Expose
+    var targetSneakVisibilityMultiplier: Number? = null
 }

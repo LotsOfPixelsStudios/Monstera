@@ -34,4 +34,8 @@ class EquipItem : MonsteraRawFile() {
         @Expose
         var item: String? = null
     }
+
+    @SerializedName("can_wear_armor")
+    @Expose
+    var canWearArmor: Boolean? = null
 }

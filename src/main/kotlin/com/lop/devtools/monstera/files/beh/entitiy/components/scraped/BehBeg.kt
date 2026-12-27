@@ -37,4 +37,15 @@ class BehBeg : MonsteraRawFile() {
     fun items(vararg value: String) {
         itemsData = (itemsData ?: mutableListOf()).also { it.addAll(value.toList()) }
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

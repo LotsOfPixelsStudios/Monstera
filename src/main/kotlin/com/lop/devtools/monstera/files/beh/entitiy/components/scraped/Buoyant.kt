@@ -36,4 +36,20 @@ class Buoyant : MonsteraRawFile() {
     @SerializedName("drag_down_on_buoyancy_removed")
     @Expose
     var dragDownOnBuoyancyRemoved: Number? = null
+
+    /**
+     * Whether the entity can move out of a liquid block to a neighboring solid block if pushed against it.
+     */
+    @SerializedName("can_auto_step_from_liquid")
+    @Expose
+    var canAutoStepFromLiquid: Boolean? = null
+
+    /**
+     * Type of vertical movement applied to the entity: "waves", simulates wave movement based on the
+     * entity speed. "bobbing", simulates waves going through. "none", simulates waves going through. One
+     * of: none, waves, bobbing
+     */
+    @SerializedName("movement_type")
+    @Expose
+    var movementType: String? = null
 }

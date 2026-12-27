@@ -125,4 +125,45 @@ class Rideable : MonsteraRawFile() {
         @Expose
         var lockRiderRotation: Number? = null
     }
+
+    /**
+     * The seat that designates the driver of the entity. Entities with the
+     * "minecraft:behavior.controlled_by_player" goal ignore this field and give control to any player in
+     * any seat.
+     */
+    @SerializedName("controlling_seat")
+    @Expose
+    var controllingSeat: Number? = null
+
+    /**
+     * Defines where riders are placed when dismounting this entity: - "default", riders are placed on a
+     * valid ground position around the entity, or at the center of the entity's collision box if none is
+     * found. - "on_top_center", riders are placed at the center of the top of the entity's collision box.
+     * - "look_direction", riders are placed at the center of the top neighboring block in the riders look
+     * direction on a block that is not lava. One of: default, on_top_center, look_direction
+     */
+    @SerializedName("dismount_mode")
+    @Expose
+    var dismountMode: String? = null
+
+    /**
+     * Event to execute on the owner entity when an entity starts riding it.
+     */
+    @SerializedName("on_rider_enter_event")
+    @Expose
+    var onRiderEnterEvent: String? = null
+
+    /**
+     * Event to execute on the owner entity when an entity stops riding it.
+     */
+    @SerializedName("on_rider_exit_event")
+    @Expose
+    var onRiderExitEvent: String? = null
+
+    /**
+     * If true, this entity will be picked when looked at by the rider.
+     */
+    @SerializedName("rider_can_interact")
+    @Expose
+    var riderCanInteract: Boolean? = null
 }

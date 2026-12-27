@@ -7211,6 +7211,1595 @@ open class Components : MonsteraRawFile() {
         instantDespawnData = (instantDespawnData ?: InstantDespawn()).apply(value)
     }
 
+    @SerializedName("minecraft:apply_knockback_rules")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var applyKnockbackRulesData: ApplyKnockbackRules? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines how an entity applies knockback.
+     * ```
+     * applyKnockbackRules {
+     *     //presets
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun applyKnockbackRules(value: ApplyKnockbackRules.() -> Unit) {
+        applyKnockbackRulesData = (applyKnockbackRulesData ?: ApplyKnockbackRules()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.aquatic_charge_attack")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behAquaticChargeAttackData: BehAquaticChargeAttack? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Enables an aquatic mob to dash at its target with knockback; includes overshoot and cooldown
+     * settings.
+     * ```
+     * behAquaticChargeAttack {
+     *     attackReach = 0.0
+     *     //chargeCooldownTime
+     *     chargeOvershootDistance = 1.5
+     *     chargeSpeed = 1.2
+     *     //controlFlags
+     *     knockbackForce = 2.0
+     *     maxChargeDistance = 16
+     *     priority = 3
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behAquaticChargeAttack(value: BehAquaticChargeAttack.() -> Unit) {
+        behAquaticChargeAttackData = (behAquaticChargeAttackData ?: BehAquaticChargeAttack()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.break_door")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behBreakDoorData: BehBreakDoor? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows this mob to break doors.
+     * ```
+     * behBreakDoor {
+     *     //controlFlags
+     *     //priority
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behBreakDoor(value: BehBreakDoor.() -> Unit) {
+        behBreakDoorData = (behBreakDoorData ?: BehBreakDoor()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.door_interact")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behDoorInteractData: BehDoorInteract? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the mob to open and close doors.
+     * ```
+     * behDoorInteract {
+     *     //controlFlags
+     *     //priority
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behDoorInteract(value: BehDoorInteract.() -> Unit) {
+        behDoorInteractData = (behDoorInteractData ?: BehDoorInteract()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.fire_at_target")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behFireAtTargetData: BehFireAtTarget? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows an entity to attack by firing a shot with a delay. Anchor and offset parameters of this
+     * component overrides the anchor and offset from projectile component.
+     * ```
+     * behFireAtTarget {
+     *     attackCooldown = 0.5
+     *     //attackRange
+     *     //controlFlags
+     *     //filters
+     *     //maxHeadRotationX
+     *     //maxHeadRotationY
+     *     ownerAnchor = 2
+     *     //ownerOffset
+     *     postShootDelay = 0.2
+     *     preShootDelay = 0.75
+     *     priority = 2
+     *     projectileDef = minecraft:breeze_wind_charge_projectile
+     *     rangedFov = 90.0
+     *     targetAnchor = 0
+     *     //targetOffset
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behFireAtTarget(value: BehFireAtTarget.() -> Unit) {
+        behFireAtTargetData = (behFireAtTargetData ?: BehFireAtTarget()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.float_tempt")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behFloatTemptData: BehFloatTempt? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows a mob to be tempted by a player holding a specific item. Uses point-to-point movement.
+     * Designed for mobs that are floating (e.g. use the "minecraft:navigation.float" component).
+     * ```
+     * behFloatTempt {
+     *     //canGetScared
+     *     canTemptVertically = true
+     *     //canTemptWhileRidden
+     *     //controlFlags
+     *     //items
+     *     //onTemptEnd
+     *     //onTemptStart
+     *     priority = 4
+     *     //soundInterval
+     *     //speedMultiplier
+     *     stopDistance = 7
+     *     //temptSound
+     *     withinRadius = 16
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behFloatTempt(value: BehFloatTempt.() -> Unit) {
+        behFloatTemptData = (behFloatTemptData ?: BehFloatTempt()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.follow_target_leader")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behFollowTargetLeaderData: BehFollowTargetLeader? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows mob to move towards its target leader.
+     * ```
+     * behFollowTargetLeader {
+     *     //alwaysLookForLeader
+     *     //controlFlags
+     *     followDistance = 5
+     *     //leaderFilters
+     *     priority = 5
+     *     searchCooldown = 1
+     *     speedMultiplier = 0.8
+     *     withinRadius = 64
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behFollowTargetLeader(value: BehFollowTargetLeader.() -> Unit) {
+        behFollowTargetLeaderData = (behFollowTargetLeaderData ?: BehFollowTargetLeader()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.hover")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behHoverData: BehHover? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the mob to hover in place.
+     * ```
+     * behHover {
+     *     //controlFlags
+     *     //priority
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behHover(value: BehHover.() -> Unit) {
+        behHoverData = (behHoverData ?: BehHover()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.jump_around_target")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behJumpAroundTargetData: BehJumpAroundTarget? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows an entity to jump around a target.
+     * ```
+     * behJumpAroundTarget {
+     *     checkCollision = false
+     *     //controlFlags
+     *     entityBoundingBoxScale = 0.7
+     *     //filters
+     *     //jumpAngles
+     *     jumpCooldownDuration = 0.5
+     *     jumpCooldownWhenHurtDuration = 0.1
+     *     //landingDistanceFromTarget
+     *     landingPositionSpreadDegrees = 90
+     *     lastHurtDuration = 2.0
+     *     lineOfSightObstructionHeightIgnore = 4
+     *     maxJumpVelocity = 1.4
+     *     prepareJumpDuration = 0.5
+     *     priority = 5
+     *     requiredVerticalSpace = 4
+     *     snapToSurfaceBlockRange = 10
+     *     //validDistanceToTarget
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behJumpAroundTarget(value: BehJumpAroundTarget.() -> Unit) {
+        behJumpAroundTargetData = (behJumpAroundTargetData ?: BehJumpAroundTarget()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.move_around_target")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behMoveAroundTargetData: BehMoveAroundTarget? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows an entity to move around a target.If the entity is too close(i.e.closer than destination
+     * range min and height difference limit) it will try to move away from its target.If the entity is too
+     * far away from its target it will try to move closer to a random position within the destination
+     * range.A randomized amount of those positions will be behind the target, and the spread can be
+     * tweaked with 'destination_pos_spread_degrees'.
+     * ```
+     * behMoveAroundTarget {
+     *     //controlFlags
+     *     destinationPosSpreadDegrees = 360
+     *     //destinationPositionRange
+     *     //filters
+     *     heightDifferenceLimit = 0
+     *     //horizontalSearchDistance
+     *     movementSpeed = 1.2
+     *     priority = 3
+     *     //verticalSearchDistance
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behMoveAroundTarget(value: BehMoveAroundTarget.() -> Unit) {
+        behMoveAroundTargetData = (behMoveAroundTargetData ?: BehMoveAroundTarget()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.move_to_lava")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behMoveToLavaData: BehMoveToLava? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the mob to move back into lava when on land.
+     * ```
+     * behMoveToLava {
+     *     //controlFlags
+     *     //goalRadius
+     *     //priority
+     *     //searchCount
+     *     //searchHeight
+     *     //searchRange
+     *     //speedMultiplier
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behMoveToLava(value: BehMoveToLava.() -> Unit) {
+        behMoveToLavaData = (behMoveToLavaData ?: BehMoveToLava()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.move_to_poi")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behMoveToPoiData: BehMoveToPoi? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the mob to move to a POI if able to
+     * ```
+     * behMoveToPoi {
+     *     //controlFlags
+     *     //poiType
+     *     //priority
+     *     //speedMultiplier
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behMoveToPoi(value: BehMoveToPoi.() -> Unit) {
+        behMoveToPoiData = (behMoveToPoiData ?: BehMoveToPoi()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.place_block")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behPlaceBlockData: BehPlaceBlock? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the entity to place a block.
+     * ```
+     * behPlaceBlock {
+     *     affectedByGriefingRule = false
+     *     //canPlace
+     *     chance = 0.0005
+     *     //controlFlags
+     *     //onPlace
+     *     //placeableCarriedBlocks
+     *     priority = 10
+     *     //randomlyPlaceableBlocks
+     *     //xzRange
+     *     //yRange
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behPlaceBlock(value: BehPlaceBlock.() -> Unit) {
+        behPlaceBlockData = (behPlaceBlockData ?: BehPlaceBlock()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.restrict_sun")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behRestrictSunData: BehRestrictSun? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the mob to automatically start avoiding the sun when its a clear day out.
+     * ```
+     * behRestrictSun {
+     *     //controlFlags
+     *     //priority
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behRestrictSun(value: BehRestrictSun.() -> Unit) {
+        behRestrictSunData = (behRestrictSunData ?: BehRestrictSun()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.swim_up_for_breath")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behSwimUpForBreathData: BehSwimUpForBreath? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the mob to try to move to air once it is close to running out of its total breathable supply.
+     * Requires "minecraft:breathable".
+     * ```
+     * behSwimUpForBreath {
+     *     //controlFlags
+     *     //materialType
+     *     priority = 1
+     *     //searchHeight
+     *     //searchRadius
+     *     //speedMod
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behSwimUpForBreath(value: BehSwimUpForBreath.() -> Unit) {
+        behSwimUpForBreathData = (behSwimUpForBreathData ?: BehSwimUpForBreath()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.take_block")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behTakeBlockData: BehTakeBlock? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the entity to take a block from the world and carry it around.
+     * ```
+     * behTakeBlock {
+     *     //affectedByGriefingRule
+     *     //blocks
+     *     //canTake
+     *     chance = 0.05
+     *     //controlFlags
+     *     //onTake
+     *     priority = 11
+     *     //requiresLineOfSight
+     *     //xzRange
+     *     //yRange
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behTakeBlock(value: BehTakeBlock.() -> Unit) {
+        behTakeBlockData = (behTakeBlockData ?: BehTakeBlock()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.teleport_to_owner")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behTeleportToOwnerData: BehTeleportToOwner? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows an entity to teleport to its owner.
+     * ```
+     * behTeleportToOwner {
+     *     //controlFlags
+     *     //cooldown
+     *     //filters
+     *     priority = 1
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behTeleportToOwner(value: BehTeleportToOwner.() -> Unit) {
+        behTeleportToOwnerData = (behTeleportToOwnerData ?: BehTeleportToOwner()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.transport_items")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behTransportItemsData: BehTransportItems? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * A behavior that enables a mob to transport items from and to containers.
+     * ```
+     * behTransportItems {
+     *     //allowSimultaneousInteraction
+     *     //allowedItems
+     *     //controlFlags
+     *     //destinationContainerTypes
+     *     //disallowedItems
+     *     idleCooldown = 7
+     *     initialCooldown = 3
+     *     //interactionTime
+     *     maxStackSize = 16
+     *     maxVisitedContainers = 10
+     *     placeStrategy = with_matching_or_empty
+     *     priority = 3
+     *     //searchDistance
+     *     searchStrategy = nearest
+     *     //sourceContainerTypes
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behTransportItems(value: BehTransportItems.() -> Unit) {
+        behTransportItemsData = (behTransportItemsData ?: BehTransportItems()).apply(value)
+    }
+
+    @SerializedName("minecraft:behavior.use_kinetic_weapon")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var behUseKineticWeaponData: BehUseKineticWeapon? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Enables a mob to use kinetic weaponry by intermittently charging at its target and repositioning
+     * afterward.
+     * ```
+     * behUseKineticWeapon {
+     *     approachDistance = 12
+     *     //attackOnce
+     *     //attackTypes
+     *     //canSpreadOnFire
+     *     //controlFlags
+     *     //cooldownDistance
+     *     cooldownSpeedMultiplier = 4
+     *     //cooldownTime
+     *     hijackMountNavigation = true
+     *     //innerBoundaryTimeIncrease
+     *     //maxPathTime
+     *     //meleeFov
+     *     //minPathTime
+     *     //onAttack
+     *     //onKill
+     *     //outerBoundaryTimeIncrease
+     *     //pathFailTimeIncrease
+     *     //pathInnerBoundary
+     *     //pathOuterBoundary
+     *     priority = 3
+     *     //randomStopInterval
+     *     //repositionDistance
+     *     repositionSpeedMultiplier = 4
+     *     //requireCompletePath
+     *     speedMultiplier = 4
+     *     trackTarget = true
+     *     weaponMinSpeedMultiplier = 0.2
+     *     weaponReachMultiplier = 0.5
+     *     //xMaxRotation
+     *     //yMaxHeadRotation
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun behUseKineticWeapon(value: BehUseKineticWeapon.() -> Unit) {
+        behUseKineticWeaponData = (behUseKineticWeaponData ?: BehUseKineticWeapon()).apply(value)
+    }
+
+    @SerializedName("minecraft:block_movement_slowdown_immunity")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var blockMovementSlowdownImmunityData: BlockMovementSlowdownImmunity? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Prevents specified blocks from contributing to this entity's block movement slowdown. It does not
+     * cause other blocks to apply slowdown.
+     * ```
+     * blockMovementSlowdownImmunity {
+     *     //blocks
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun blockMovementSlowdownImmunity(value: BlockMovementSlowdownImmunity.() -> Unit) {
+        blockMovementSlowdownImmunityData = (blockMovementSlowdownImmunityData ?: BlockMovementSlowdownImmunity()).apply(value)
+    }
+
+    @SerializedName("minecraft:body_rotation_always_follows_head")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var bodyRotationAlwaysFollowsHeadData: BodyRotationAlwaysFollowsHead? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * bodyRotationAlwaysFollowsHead {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun bodyRotationAlwaysFollowsHead(value: BodyRotationAlwaysFollowsHead.() -> Unit = {}) {
+        bodyRotationAlwaysFollowsHeadData = (bodyRotationAlwaysFollowsHeadData ?: BodyRotationAlwaysFollowsHead()).apply(value)
+    }
+
+    @SerializedName("minecraft:body_rotation_blocked")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var bodyRotationBlockedData: BodyRotationBlocked? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * bodyRotationBlocked {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun bodyRotationBlocked(value: BodyRotationBlocked.() -> Unit = {}) {
+        bodyRotationBlockedData = (bodyRotationBlockedData ?: BodyRotationBlocked()).apply(value)
+    }
+
+    @SerializedName("minecraft:bucketable")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var bucketableData: Bucketable? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines interactions with this entity.
+     * ```
+     * bucketable {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun bucketable(value: Bucketable.() -> Unit = {}) {
+        bucketableData = (bucketableData ?: Bucketable()).apply(value)
+    }
+
+    @SerializedName("minecraft:can_stand_on_brittle_ice")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var canStandOnBrittleIceData: CanStandOnBrittleIce? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines whether a mob can stand on brittle ice without it cracking.
+     * ```
+     * canStandOnBrittleIce {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun canStandOnBrittleIce(value: CanStandOnBrittleIce.() -> Unit = {}) {
+        canStandOnBrittleIceData = (canStandOnBrittleIceData ?: CanStandOnBrittleIce()).apply(value)
+    }
+
+    @SerializedName("minecraft:can_stand_on_powder_snow")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var canStandOnPowderSnowData: CanStandOnPowderSnow? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines whether an entity can stand on powder snow without sinking.
+     * ```
+     * canStandOnPowderSnow {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun canStandOnPowderSnow(value: CanStandOnPowderSnow.() -> Unit = {}) {
+        canStandOnPowderSnowData = (canStandOnPowderSnowData ?: CanStandOnPowderSnow()).apply(value)
+    }
+
+    @SerializedName("minecraft:cannot_be_attacked")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var cannotBeAttackedData: CannotBeAttacked? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * cannotBeAttacked {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun cannotBeAttacked(value: CannotBeAttacked.() -> Unit = {}) {
+        cannotBeAttackedData = (cannotBeAttackedData ?: CannotBeAttacked()).apply(value)
+    }
+
+    @SerializedName("minecraft:dash_action")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var dashActionData: DashAction? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Ability for a rideable entity to dash.
+     * ```
+     * dashAction {
+     *     canDashUnderwater = true
+     *     cooldownTime = 2.75
+     *     direction = passenger
+     *     horizontalMomentum = 20
+     *     verticalMomentum = 0.6
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun dashAction(value: DashAction.() -> Unit) {
+        dashActionData = (dashActionData ?: DashAction()).apply(value)
+    }
+
+    @SerializedName("minecraft:dimension_bound")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var dimensionBoundData: DimensionBound? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Prevents the entity from changing dimension through portals.
+     * ```
+     * dimensionBound {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun dimensionBound(value: DimensionBound.() -> Unit = {}) {
+        dimensionBoundData = (dimensionBoundData ?: DimensionBound()).apply(value)
+    }
+
+    @SerializedName("minecraft:entity_armor_equipment_slot_mapping")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var entityArmorEquipmentSlotMappingData: EntityArmorEquipmentSlotMapping? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * It defines to which armor slot an item equipped to 'minecraft:equippable''s second slot should be
+     * equipped to. It is automatically applied to all entities for worlds with a version greater than or
+     * equal to 1.21.10. For older worlds, 'slot.armor.torso' will be used. It is strongly advised not to
+     * explicitly use this component, as no backwards compatibility for it will be provided.
+     * ```
+     * entityArmorEquipmentSlotMapping {
+     *     //armorSlot
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun entityArmorEquipmentSlotMapping(value: EntityArmorEquipmentSlotMapping.() -> Unit) {
+        entityArmorEquipmentSlotMappingData = (entityArmorEquipmentSlotMappingData ?: EntityArmorEquipmentSlotMapping()).apply(value)
+    }
+
+    @SerializedName("minecraft:floats_in_liquid")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var floatsInLiquidData: FloatsInLiquid? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * floatsInLiquid {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun floatsInLiquid(value: FloatsInLiquid.() -> Unit = {}) {
+        floatsInLiquidData = (floatsInLiquidData ?: FloatsInLiquid()).apply(value)
+    }
+
+    @SerializedName("minecraft:free_camera_controlled")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var freeCameraControlledData: FreeCameraControlled? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * When configured as a rideable entity, the entity will be controlled using WASD controls and mouse to
+     * move in three dimensions.
+     * ```
+     * freeCameraControlled {
+     *     backwardsMovementModifier = 0.5
+     *     strafeSpeedModifier = 1.0
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun freeCameraControlled(value: FreeCameraControlled.() -> Unit) {
+        freeCameraControlledData = (freeCameraControlledData ?: FreeCameraControlled()).apply(value)
+    }
+
+    @SerializedName("minecraft:freezing_immune")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var freezingImmuneData: FreezingImmune? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Prevents freezing buildup from powder snow and the Freezing mob effect, but does not prevent the mob
+     * effect from being applied or displaying particles. Use minecraft:mob_effect_immunity to block the
+     * Freezing mob effect.
+     * ```
+     * freezingImmune {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun freezingImmune(value: FreezingImmune.() -> Unit = {}) {
+        freezingImmuneData = (freezingImmuneData ?: FreezingImmune()).apply(value)
+    }
+
+    @SerializedName("minecraft:freezing_vulnerable")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var freezingVulnerableData: FreezingVulnerable? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines whether an entity should take increased damage from freezing.
+     * ```
+     * freezingVulnerable {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun freezingVulnerable(value: FreezingVulnerable.() -> Unit = {}) {
+        freezingVulnerableData = (freezingVulnerableData ?: FreezingVulnerable()).apply(value)
+    }
+
+    @SerializedName("minecraft:ignore_cannot_be_attacked")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var ignoreCannotBeAttackedData: IgnoreCannotBeAttacked? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the owner entity to ignore the "minecraft:cannot_be_attacked" component on entities that
+     * fulfill the filter.
+     * ```
+     * ignoreCannotBeAttacked {
+     *     //filters
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun ignoreCannotBeAttacked(value: IgnoreCannotBeAttacked.() -> Unit) {
+        ignoreCannotBeAttackedData = (ignoreCannotBeAttackedData ?: IgnoreCannotBeAttacked()).apply(value)
+    }
+
+    @SerializedName("minecraft:is_collidable")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var isCollidableData: IsCollidable? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * isCollidable {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun isCollidable(value: IsCollidable.() -> Unit = {}) {
+        isCollidableData = (isCollidableData ?: IsCollidable()).apply(value)
+    }
+
+    @SerializedName("minecraft:leashable_to")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var leashableToData: LeashableTo? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows players to leash entities to this entity, retrieve entities already leashed to it, or free
+     * them using shears. For the last interaction to work, the leashed entities must have "can_be_cut" set
+     * to true in their "minecraft:leashable" component.
+     * ```
+     * leashableTo {
+     *     //canRetrieveFrom
+     *     unleashOnRemoval = false
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun leashableTo(value: LeashableTo.() -> Unit) {
+        leashableToData = (leashableToData ?: LeashableTo()).apply(value)
+    }
+
+    @SerializedName("minecraft:looked_at")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var lookedAtData: LookedAt? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines the behavior when another entity looks at the owner entity.
+     * ```
+     * lookedAt {
+     *     fieldOfView = 120
+     *     //filters
+     *     findPlayersOnly = true
+     *     lineOfSightObstructionType = collision_for_camera
+     *     //lookAtLocations
+     *     lookedAtCooldown = 0.1
+     *     //lookedAtEvent
+     *     minLookedAtDuration = 0.25
+     *     //notLookedAtEvent
+     *     scaleFovByDistance = false
+     *     searchRadius = 64.0
+     *     setTarget = once_and_stop_scanning
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun lookedAt(value: LookedAt.() -> Unit) {
+        lookedAtData = (lookedAtData ?: LookedAt()).apply(value)
+    }
+
+    @SerializedName("minecraft:memory_sensor.game_event")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var memorySensorGameEventData: MemorySensorGameEvent? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * memorySensorGameEvent {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun memorySensorGameEvent(value: MemorySensorGameEvent.() -> Unit = {}) {
+        memorySensorGameEventData = (memorySensorGameEventData ?: MemorySensorGameEvent()).apply(value)
+    }
+
+    @SerializedName("minecraft:mob_effect_immunity")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var mobEffectImmunityData: MobEffectImmunity? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Entities with this component will have an immunity to the provided mob effects.
+     * ```
+     * mobEffectImmunity {
+     *     //mobEffects
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun mobEffectImmunity(value: MobEffectImmunity.() -> Unit) {
+        mobEffectImmunityData = (mobEffectImmunityData ?: MobEffectImmunity()).apply(value)
+    }
+
+    @SerializedName("minecraft:navigation.swim")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var navigationSwimData: NavigationSwim? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows this entity to generate paths that include water.
+     * ```
+     * navigationSwim {
+     *     //avoidDamageBlocks
+     *     //avoidPortals
+     *     //avoidSun
+     *     //avoidWater
+     *     //canBreach
+     *     //canBreakDoors
+     *     //canJump
+     *     //canOpenDoors
+     *     //canOpenIronDoors
+     *     //canPassDoors
+     *     //canPathFromAir
+     *     //canPathOverLava
+     *     //canPathOverWater
+     *     //canSink
+     *     //canSwim
+     *     //canWalk
+     *     //canWalkInLava
+     *     //isAmphibious
+     *     //blocksToAvoid
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun navigationSwim(value: NavigationSwim.() -> Unit) {
+        navigationSwimData = (navigationSwimData ?: NavigationSwim()).apply(value)
+    }
+
+    @SerializedName("minecraft:not_pickable_from_inside")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var notPickableFromInsideData: NotPickableFromInside? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * notPickableFromInside {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun notPickableFromInside(value: NotPickableFromInside.() -> Unit = {}) {
+        notPickableFromInsideData = (notPickableFromInsideData ?: NotPickableFromInside()).apply(value)
+    }
+
+    @SerializedName("minecraft:npc")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var npcData: Npc? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * npc {
+     *     //npcData
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun npc(value: Npc.() -> Unit) {
+        npcData = (npcData ?: Npc()).apply(value)
+    }
+
+    @SerializedName("minecraft:offspring")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var offspringData: Offspring? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * offspring {
+     *     blendAttributes = false
+     *     inheritTamed = false
+     *     //mutationFactor
+     *     mutationStrategy = random
+     *     //offspringPairs
+     *     //parentCentricAttributeBlending
+     *     //propertyInheritance
+     *     //randomExtraVariantMutationInterval
+     *     //randomVariantMutationInterval
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun offspring(value: Offspring.() -> Unit) {
+        offspringData = (offspringData ?: Offspring()).apply(value)
+    }
+
+    @SerializedName("minecraft:on_death")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onDeathData: OnDeath? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Adds a trigger to call on this entity's death.
+     * ```
+     * onDeath {
+     *     event = minecraft:start_death
+     *     //filters
+     *     //target
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun onDeath(value: OnDeath.() -> Unit) {
+        onDeathData = (onDeathData ?: OnDeath()).apply(value)
+    }
+
+    @SerializedName("minecraft:on_equipment_changed")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onEquipmentChangedData: OnEquipmentChanged? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows to specify events to execute when equipment is set in the entity's default equipment slots.
+     * Doesn't apply to "minecraft:inventory", use "minecraft:equippable" instead.
+     * ```
+     * onEquipmentChanged {
+     *     //slots
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun onEquipmentChanged(value: OnEquipmentChanged.() -> Unit) {
+        onEquipmentChangedData = (onEquipmentChangedData ?: OnEquipmentChanged()).apply(value)
+    }
+
+    @SerializedName("minecraft:on_ignite")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onIgniteData: OnIgnite? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Adds a trigger to call when this entity is set on fire.
+     * ```
+     * onIgnite {
+     *     //event
+     *     //filters
+     *     //target
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun onIgnite(value: OnIgnite.() -> Unit) {
+        onIgniteData = (onIgniteData ?: OnIgnite()).apply(value)
+    }
+
+    @SerializedName("minecraft:on_start_landing")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onStartLandingData: OnStartLanding? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Only usable by the Ender Dragon. Adds a trigger to call when this entity lands.
+     * ```
+     * onStartLanding {
+     *     event = minecraft:start_land
+     *     //filters
+     *     //target
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun onStartLanding(value: OnStartLanding.() -> Unit) {
+        onStartLandingData = (onStartLandingData ?: OnStartLanding()).apply(value)
+    }
+
+    @SerializedName("minecraft:on_start_takeoff")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onStartTakeoffData: OnStartTakeoff? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Only usable by the Ender Dragon. Adds a trigger to call when this entity starts flying.
+     * ```
+     * onStartTakeoff {
+     *     event = minecraft:start_fly
+     *     //filters
+     *     //target
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun onStartTakeoff(value: OnStartTakeoff.() -> Unit) {
+        onStartTakeoffData = (onStartTakeoffData ?: OnStartTakeoff()).apply(value)
+    }
+
+    @SerializedName("minecraft:peek")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var peekData: Peek? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines the entity's 'peek' behavior, defining the events that should be called during it.
+     * ```
+     * peek {
+     *     //onClose
+     *     //onOpen
+     *     //onTargetOpen
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun peek(value: Peek.() -> Unit) {
+        peekData = (peekData ?: Peek()).apply(value)
+    }
+
+    @SerializedName("minecraft:pushable_by_block")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var pushableByBlockData: PushableByBlock? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the entity to be pushed by certain blocks, like Shulker Boxes and Pistons.
+     * ```
+     * pushableByBlock {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun pushableByBlock(value: PushableByBlock.() -> Unit = {}) {
+        pushableByBlockData = (pushableByBlockData ?: PushableByBlock()).apply(value)
+    }
+
+    @SerializedName("minecraft:pushable_by_entity")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var pushableByEntityData: PushableByEntity? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows an entity to be pushed by other entities.
+     * ```
+     * pushableByEntity {
+     *     //presets
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun pushableByEntity(value: PushableByEntity.() -> Unit) {
+        pushableByEntityData = (pushableByEntityData ?: PushableByEntity()).apply(value)
+    }
+
+    @SerializedName("minecraft:reflect_projectiles")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var reflectProjectilesData: ReflectProjectiles? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * [EXPERIMENTAL] Allows an entity to reflect projectiles.
+     * ```
+     * reflectProjectiles {
+     *     azimuthAngle = 180.0 + Math.random(-20.0, 20.0)
+     *     //elevationAngle
+     *     //reflectedProjectiles
+     *     reflectionScale = 0.5
+     *     //reflectionSound
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun reflectProjectiles(value: ReflectProjectiles.() -> Unit) {
+        reflectProjectilesData = (reflectProjectilesData ?: ReflectProjectiles()).apply(value)
+    }
+
+    @SerializedName("minecraft:renders_when_invisible")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var rendersWhenInvisibleData: RendersWhenInvisible? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * rendersWhenInvisible {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun rendersWhenInvisible(value: RendersWhenInvisible.() -> Unit = {}) {
+        rendersWhenInvisibleData = (rendersWhenInvisibleData ?: RendersWhenInvisible()).apply(value)
+    }
+
+    @SerializedName("minecraft:rotation_axis_aligned")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var rotationAxisAlignedData: RotationAxisAligned? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * rotationAxisAligned {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun rotationAxisAligned(value: RotationAxisAligned.() -> Unit = {}) {
+        rotationAxisAlignedData = (rotationAxisAlignedData ?: RotationAxisAligned()).apply(value)
+    }
+
+    @SerializedName("minecraft:rotation_locked_to_vehicle")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var rotationLockedToVehicleData: RotationLockedToVehicle? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * rotationLockedToVehicle {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun rotationLockedToVehicle(value: RotationLockedToVehicle.() -> Unit = {}) {
+        rotationLockedToVehicleData = (rotationLockedToVehicleData ?: RotationLockedToVehicle()).apply(value)
+    }
+
+    @SerializedName("minecraft:spawn_egg_interaction")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var spawnEggInteractionData: SpawnEggInteraction? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Enables interacting with this entity using its own spawn egg to spawn a born child. Runs the
+     * "minecraft:entity_born" event on the created entity as well as the defined "on_spawn" event.
+     * ```
+     * spawnEggInteraction {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun spawnEggInteraction(value: SpawnEggInteraction.() -> Unit = {}) {
+        spawnEggInteractionData = (spawnEggInteractionData ?: SpawnEggInteraction()).apply(value)
+    }
+
+    @SerializedName("minecraft:spawn_on_death")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var spawnOnDeathData: SpawnOnDeath? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Component for spawning entities when an entity perishes.
+     * ```
+     * spawnOnDeath {
+     *     //additionalSpawnRange
+     *     //entityToSpawn
+     *     //filters
+     *     //inheritParentName
+     *     //spawnAmount
+     *     //spawnMethod
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun spawnOnDeath(value: SpawnOnDeath.() -> Unit) {
+        spawnOnDeathData = (spawnOnDeathData ?: SpawnOnDeath()).apply(value)
+    }
+
+    @SerializedName("minecraft:tick_world")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var tickWorldData: TickWorld? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines if the entity ticks the world and the radius around it to tick.
+     * ```
+     * tickWorld {
+     *     //distanceToPlayers
+     *     //neverDespawn
+     *     //radius
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun tickWorld(value: TickWorld.() -> Unit) {
+        tickWorldData = (tickWorldData ?: TickWorld()).apply(value)
+    }
+
+    @SerializedName("minecraft:transient")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var transientData: Transient? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Marks an entity as transient (do not save).
+     * ```
+     * transient {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun transient(value: Transient.() -> Unit = {}) {
+        transientData = (transientData ?: Transient()).apply(value)
+    }
+
+    @SerializedName("minecraft:underwater_mount_breathing")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var underwaterMountBreathingData: UnderwaterMountBreathing? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Pauses this entity's breathing under water.
+     * ```
+     * underwaterMountBreathing {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun underwaterMountBreathing(value: UnderwaterMountBreathing.() -> Unit = {}) {
+        underwaterMountBreathingData = (underwaterMountBreathingData ?: UnderwaterMountBreathing()).apply(value)
+    }
+
+    @SerializedName("minecraft:uses_legacy_ambient_sounds")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var usesLegacyAmbientSoundsData: UsesLegacyAmbientSounds? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the entity to automatically determine which ambient sound to play: \n - `ambient.in.air` when
+     * not on the ground \n - `ambient.in.water` when its head is in water \n - `ambient.baby` if it is a
+     * baby \n - `ambient` otherwise
+     * ```
+     * usesLegacyAmbientSounds {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun usesLegacyAmbientSounds(value: UsesLegacyAmbientSounds.() -> Unit = {}) {
+        usesLegacyAmbientSoundsData = (usesLegacyAmbientSoundsData ?: UsesLegacyAmbientSounds()).apply(value)
+    }
+
+    @SerializedName("minecraft:uses_legacy_friction")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var usesLegacyFrictionData: UsesLegacyFriction? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * usesLegacyFriction {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun usesLegacyFriction(value: UsesLegacyFriction.() -> Unit = {}) {
+        usesLegacyFrictionData = (usesLegacyFrictionData ?: UsesLegacyFriction()).apply(value)
+    }
+
+    @SerializedName("minecraft:uses_uniform_air_drag")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var usesUniformAirDragData: UsesUniformAirDrag? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * usesUniformAirDrag {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun usesUniformAirDrag(value: UsesUniformAirDrag.() -> Unit = {}) {
+        usesUniformAirDragData = (usesUniformAirDragData ?: UsesUniformAirDrag()).apply(value)
+    }
+
+    @SerializedName("minecraft:vertical_movement_action")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var verticalMovementActionData: VerticalMovementAction? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * When configured as a rideable entity, the entity will move upwards or downwards when the player uses
+     * the jump action.
+     * ```
+     * verticalMovementAction {
+     *     verticalVelocity = 0.5
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun verticalMovementAction(value: VerticalMovementAction.() -> Unit) {
+        verticalMovementActionData = (verticalMovementActionData ?: VerticalMovementAction()).apply(value)
+    }
+
+    @SerializedName("minecraft:wants_jockey")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var wantsJockeyData: WantsJockey? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * wantsJockey {
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun wantsJockey(value: WantsJockey.() -> Unit = {}) {
+        wantsJockeyData = (wantsJockeyData ?: WantsJockey()).apply(value)
+    }
+
+    @SerializedName("minecraft:wither_target_highest_damage")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var witherTargetHighestDamageData: WitherTargetHighestDamage? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the wither to focus its attacks on whichever mob has dealt the most damage to it.
+     * ```
+     * witherTargetHighestDamage {
+     *     //controlFlags
+     *     //entityTypes
+     *     //priority
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun witherTargetHighestDamage(value: WitherTargetHighestDamage.() -> Unit) {
+        witherTargetHighestDamageData = (witherTargetHighestDamageData ?: WitherTargetHighestDamage()).apply(value)
+    }
+
+    @SerializedName("minecraft:air_drag_modifier")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var airDragModifierData: ComponentValue? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * airDragModifier = 1.0
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    var airDragModifier: Number? = null
+        set(value) {
+            airDragModifierData = ComponentValue().also { it.value = value }
+            field = value
+        }
+
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun airDragModifier(value: ComponentValue.() -> Unit) {
+        airDragModifierData = (airDragModifierData ?: ComponentValue()).apply(value)
+    }
+
+    @SerializedName("minecraft:bounciness")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var bouncinessData: ComponentValue? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * bounciness = 0.0
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    var bounciness: Number? = null
+        set(value) {
+            bouncinessData = ComponentValue().also { it.value = value }
+            field = value
+        }
+
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun bounciness(value: ComponentValue.() -> Unit) {
+        bouncinessData = (bouncinessData ?: ComponentValue()).apply(value)
+    }
+
+    @SerializedName("minecraft:friction_modifier")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var frictionModifierData: ComponentValue? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * ```
+     * frictionModifier = 1.0
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    var frictionModifier: Number? = null
+        set(value) {
+            frictionModifierData = ComponentValue().also { it.value = value }
+            field = value
+        }
+
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun frictionModifier(value: ComponentValue.() -> Unit) {
+        frictionModifierData = (frictionModifierData ?: ComponentValue()).apply(value)
+    }
+
     @DslMarker
     annotation class MonsteraComponentMarker
 

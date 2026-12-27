@@ -40,4 +40,12 @@ class ExhaustionValues : MonsteraRawFile() {
     @SerializedName("swim")
     @Expose
     var swim: Number? = null
+
+    /**
+     * Amount of exhaustion applied when triggering the lunge enchantment, multiplied by the enchantment
+     * level.
+     */
+    @SerializedName("lunge")
+    @Expose
+    var lunge: Number? = null
 }

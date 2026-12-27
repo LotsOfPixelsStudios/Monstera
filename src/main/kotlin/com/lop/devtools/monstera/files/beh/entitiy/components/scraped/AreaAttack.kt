@@ -41,4 +41,12 @@ class AreaAttack : MonsteraRawFile() {
     fun entityFilter(value: BehEntityFilter.() -> Unit) {
         entityFilterData = (entityFilterData ?: BehEntityFilter()).apply(value)
     }
+
+    @SerializedName("death_message_override")
+    @Expose
+    var deathMessageOverride: String? = null
+
+    @SerializedName("use_self_as_damage_source")
+    @Expose
+    var useSelfAsDamageSource: Boolean? = null
 }

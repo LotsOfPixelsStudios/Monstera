@@ -124,4 +124,15 @@ class BehSendEvent : MonsteraRawFile() {
         @Expose
         var soundEvent: String? = null
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

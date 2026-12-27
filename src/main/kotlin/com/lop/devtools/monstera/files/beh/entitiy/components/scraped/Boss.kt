@@ -12,4 +12,11 @@ class Boss : MonsteraRawFile() {
     @SerializedName("hud_range")
     @Expose
     var hudRange: Number? = null
+
+    /**
+     * The name that will be displayed above the boss's health bar.
+     */
+    @SerializedName("name")
+    @Expose
+    var name: String? = null
 }

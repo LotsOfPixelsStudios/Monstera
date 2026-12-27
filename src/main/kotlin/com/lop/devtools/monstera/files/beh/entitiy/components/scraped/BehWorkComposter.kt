@@ -64,4 +64,65 @@ class BehWorkComposter : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * The maximum number of times the mob will interact with the composter.
+     */
+    @SerializedName("block_interaction_max")
+    @Expose
+    var blockInteractionMax: Number? = null
+
+    /**
+     * Determines whether the mob can empty a full composter.
+     */
+    @SerializedName("can_empty_composter")
+    @Expose
+    var canEmptyComposter: Boolean? = null
+
+    /**
+     * Determines whether the mob can add items to a composter given that it is not full.
+     */
+    @SerializedName("can_fill_composter")
+    @Expose
+    var canFillComposter: Boolean? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * The maximum number of items which can be added to the composter per block interaction.
+     */
+    @SerializedName("items_per_use_max")
+    @Expose
+    var itemsPerUseMax: Number? = null
+
+    /**
+     * Limits the amount of each compostable item the mob can use. Any amount held over this number will be
+     * composted if possible
+     */
+    @SerializedName("min_item_count")
+    @Expose
+    var minItemCount: Number? = null
+
+    /**
+     * The maximum interval in which the mob will interact with the composter.
+     */
+    @SerializedName("use_block_max")
+    @Expose
+    var useBlockMax: Number? = null
+
+    /**
+     * The minimum interval in which the mob will interact with the composter.
+     */
+    @SerializedName("use_block_min")
+    @Expose
+    var useBlockMin: Number? = null
 }

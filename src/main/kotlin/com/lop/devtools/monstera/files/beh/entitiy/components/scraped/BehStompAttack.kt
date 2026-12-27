@@ -1,5 +1,10 @@
 package com.lop.devtools.monstera.files.beh.entitiy.components.scraped
 
+import com.google.gson.annotations.JsonAdapter
+import com.lop.devtools.monstera.addon.api.MonsteraBuildSetter
+import com.lop.devtools.monstera.files.MonsteraRawFileTypeAdapter
+import com.lop.devtools.monstera.files.beh.entitiy.components.Components
+import com.lop.devtools.monstera.files.beh.entitiy.data.EventTrigger
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import com.lop.devtools.monstera.files.MonsteraRawFile
@@ -24,4 +29,164 @@ class BehStompAttack : MonsteraRawFile() {
     @SerializedName("no_damage_range_multiplier")
     @Expose
     var noDamageRangeMultiplier: Number? = null
+
+    /**
+     * Allows the mob to perform this melee attack behavior only once during its lifetime.
+     */
+    @SerializedName("attack_once")
+    @Expose
+    var attackOnce: Boolean? = null
+
+    /**
+     * Defines the entity types this entity will attack.
+     */
+    @SerializedName("attack_types")
+    @Expose
+    var attackTypes: String? = null
+
+    /**
+     * Allows the mob, if on fire and empty handed, to ignite its target upon a successful attack.
+     */
+    @SerializedName("can_spread_on_fire")
+    @Expose
+    var canSpreadOnFire: Boolean? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Cooldown time, in seconds, between consecutive attacks.
+     */
+    @SerializedName("cooldown_time")
+    @Expose
+    var cooldownTime: Number? = null
+
+    /**
+     * Time, in seconds, added to the attack path recalculation interval when the target is beyond
+     * "path_inner_boundary".
+     */
+    @SerializedName("inner_boundary_time_increase")
+    @Expose
+    var innerBoundaryTimeIncrease: Number? = null
+
+    /**
+     * Maximum base time, in seconds, before recalculating a new attack path to the target (before
+     * increases are applied).
+     */
+    @SerializedName("max_path_time")
+    @Expose
+    var maxPathTime: Number? = null
+
+    /**
+     * Minimum base time, in seconds, before recalculating a new attack path to the target (before
+     * increases are applied).
+     */
+    @SerializedName("min_path_time")
+    @Expose
+    var minPathTime: Number? = null
+
+    @SerializedName("on_attack")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onAttackData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines the event to trigger when this entity successfully attacks.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onAttack(value: EventTrigger.() -> Unit) {
+        onAttackData = (onAttackData ?: EventTrigger()).apply(value)
+    }
+
+    @SerializedName("on_kill")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onKillData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Defines the event to trigger when this entity kills the target.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onKill(value: EventTrigger.() -> Unit) {
+        onKillData = (onKillData ?: EventTrigger()).apply(value)
+    }
+
+    /**
+     * Time, in seconds, added to the attack path recalculation interval when the target is beyond
+     * "path_outer_boundary".
+     */
+    @SerializedName("outer_boundary_time_increase")
+    @Expose
+    var outerBoundaryTimeIncrease: Number? = null
+
+    /**
+     * Time, in seconds, added to the attack path recalculation interval when the mob cannot move along the
+     * current path.
+     */
+    @SerializedName("path_fail_time_increase")
+    @Expose
+    var pathFailTimeIncrease: Number? = null
+
+    /**
+     * Distance at which to increase attack path recalculation by "inner_boundary_time_increase".
+     */
+    @SerializedName("path_inner_boundary")
+    @Expose
+    var pathInnerBoundary: Number? = null
+
+    /**
+     * Distance at which to increase attack path recalculation by "outer_boundary_time_increase".
+     */
+    @SerializedName("path_outer_boundary")
+    @Expose
+    var pathOuterBoundary: Number? = null
+
+    /**
+     * Defines a 1-in-N chance for the mob to stop its current attack, where N equals
+     * "random_stop_interval".
+     */
+    @SerializedName("random_stop_interval")
+    @Expose
+    var randomStopInterval: Number? = null
+
+    /**
+     * Used with the base size of the entity to determine minimum target-distance before trying to deal
+     * attack damage.
+     */
+    @SerializedName("reach_multiplier")
+    @Expose
+    var reachMultiplier: Number? = null
+
+    /**
+     * Multiplier applied to the mob's movement speed when moving toward its target.
+     */
+    @SerializedName("speed_multiplier")
+    @Expose
+    var speedMultiplier: Number? = null
+
+    /**
+     * Maximum rotation, in degrees, on the X-axis while the mob is trying to look at its target.
+     */
+    @SerializedName("x_max_rotation")
+    @Expose
+    var xMaxRotation: Number? = null
+
+    /**
+     * Maximum rotation, in degrees, on the Y-axis while the mob is trying to look at its target.
+     */
+    @SerializedName("y_max_head_rotation")
+    @Expose
+    var yMaxHeadRotation: Number? = null
 }

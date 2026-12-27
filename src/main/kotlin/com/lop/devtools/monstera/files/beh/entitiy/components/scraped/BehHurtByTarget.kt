@@ -40,5 +40,15 @@ class BehHurtByTarget : MonsteraRawFile() {
     @SerializedName("alert_same_type")
     @Expose
     var alertSameType: Boolean? = null
-        
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

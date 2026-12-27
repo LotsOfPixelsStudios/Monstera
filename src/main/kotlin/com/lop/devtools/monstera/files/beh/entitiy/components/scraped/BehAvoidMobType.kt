@@ -125,4 +125,63 @@ class BehAvoidMobType : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * The next target position the entity chooses to avoid another entity will be chosen within this XZ
+     * Distance.
+     */
+    @SerializedName("avoid_target_xz")
+    @Expose
+    var avoidTargetXz: Number? = null
+
+    /**
+     * The next target position the entity chooses to avoid another entity will be chosen within this Y
+     * Distance.
+     */
+    @SerializedName("avoid_target_y")
+    @Expose
+    var avoidTargetY: Number? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Multiplier for speed when following river. 1.0 means keep the regular speed, while higher numbers
+     * make the speed faster.
+     */
+    @SerializedName("river_speed_multiplier")
+    @Expose
+    var riverSpeedMultiplier: Number? = null
+
+    /**
+     * How many blocks within range of its avoid target the entity must be for it to begin sprinting away
+     * from the avoid target.
+     */
+    @SerializedName("sprint_distance")
+    @Expose
+    var sprintDistance: Number? = null
+
+    /**
+     * Multiplier for sprint speed. 1.0 means keep the regular speed, while higher numbers make the sprint
+     * speed faster.
+     */
+    @SerializedName("sprint_speed_multiplier")
+    @Expose
+    var sprintSpeedMultiplier: Number? = null
+
+    /**
+     * Multiplier for walking speed. 1.0 means keep the regular speed, while higher numbers make the
+     * walking speed faster.
+     */
+    @SerializedName("walk_speed_multiplier")
+    @Expose
+    var walkSpeedMultiplier: Number? = null
 }

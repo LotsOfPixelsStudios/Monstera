@@ -57,4 +57,46 @@ class EconomyTradeTable : MonsteraRawFile() {
     fun maxCuredDiscount(vararg value: Number) {
         maxCuredDiscountData = (maxCuredDiscountData ?: mutableListOf()).also { it.addAll(value.toList()) }
     }
+
+    /**
+     * Whether legacy trade data is converted into economy trade data.
+     */
+    @SerializedName("convert_trades_economy")
+    @Expose
+    var convertTradesEconomy: Boolean? = null
+
+    /**
+     * Additional demand discount applied while the player has Hero of the Village.
+     */
+    @SerializedName("hero_demand_discount")
+    @Expose
+    var heroDemandDiscount: Number? = null
+
+    /**
+     * Most negative nearby cured villager discount allowed by legacy pricing.
+     */
+    @SerializedName("max_nearby_cured_discount")
+    @Expose
+    var maxNearbyCuredDiscount: Number? = null
+
+    /**
+     * Nearby cured villager discount step applied by legacy pricing.
+     */
+    @SerializedName("nearby_cured_discount")
+    @Expose
+    var nearbyCuredDiscount: Number? = null
+
+    /**
+     * Whether interacting with this trader opens the trade screen.
+     */
+    @SerializedName("show_trade_screen")
+    @Expose
+    var showTradeScreen: Boolean? = null
+
+    /**
+     * Whether legacy price calculations are used instead of the newer pricing formula.
+     */
+    @SerializedName("use_legacy_price_formula")
+    @Expose
+    var useLegacyPriceFormula: Boolean? = null
 }

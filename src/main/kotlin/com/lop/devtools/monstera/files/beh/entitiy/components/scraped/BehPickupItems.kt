@@ -1,5 +1,10 @@
 package com.lop.devtools.monstera.files.beh.entitiy.components.scraped
 
+import com.google.gson.annotations.JsonAdapter
+import com.lop.devtools.monstera.addon.api.MonsteraBuildSetter
+import com.lop.devtools.monstera.files.MonsteraRawFileTypeAdapter
+import com.lop.devtools.monstera.files.beh.entitiy.components.Components
+import com.lop.devtools.monstera.files.beh.entitiy.data.EventTrigger
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import com.lop.devtools.monstera.files.MonsteraRawFile
@@ -52,4 +57,59 @@ class BehPickupItems : MonsteraRawFile() {
     @SerializedName("cooldown_after_being_attacked")
     @Expose
     var cooldownAfterBeingAttacked: Number? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    @SerializedName("on_pickup_item_end")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onPickupItemEndData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Event to run when this mob either finishes or loses interest in picking up an item
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onPickupItemEnd(value: EventTrigger.() -> Unit) {
+        onPickupItemEndData = (onPickupItemEndData ?: EventTrigger()).apply(value)
+    }
+
+    @SerializedName("on_pickup_item_start")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onPickupItemStartData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Event to run when this mob moves to pick up an item
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onPickupItemStart(value: EventTrigger.() -> Unit) {
+        onPickupItemStartData = (onPickupItemStartData ?: EventTrigger()).apply(value)
+    }
+
+    /**
+     * If true, the mob will not pick up another item if the item's preferred slot matches
+     */
+    @SerializedName("stop_if_holding_item")
+    @Expose
+    var stopIfHoldingItem: Boolean? = null
+
+    /**
+     * If true, this mob will chase after the target as long as it's a valid target
+     */
+    @SerializedName("track_target")
+    @Expose
+    var trackTarget: Boolean? = null
 }

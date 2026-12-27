@@ -30,4 +30,22 @@ class BehTradeWithPlayer : MonsteraRawFile() {
     fun filters(value: BehEntityFilter.() -> Unit) {
         filtersData = (filtersData ?: BehEntityFilter()).apply(value)
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * The max distance that the mob can be from the player before exiting the goal.
+     */
+    @SerializedName("max_distance_from_player")
+    @Expose
+    var maxDistanceFromPlayer: Number? = null
 }

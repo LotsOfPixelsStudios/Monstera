@@ -60,4 +60,44 @@ class BehDefendTrustedTarget : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * Time in seconds between attacks
+     */
+    @SerializedName("attack_interval")
+    @Expose
+    var attackInterval: Number? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    @SerializedName("entity_types")
+    @Expose
+    var entityTypesData: MutableList<Number>? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * List of entity types that this mob considers valid targets
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun entityTypes(vararg value: Number) {
+        entityTypesData = (entityTypesData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Determines the amount of time in seconds that this mob will look for a target before forgetting
+     * about it and looking for a new one when the target isn't visible any more
+     */
+    @SerializedName("must_see_forget_duration")
+    @Expose
+    var mustSeeForgetDuration: Number? = null
 }

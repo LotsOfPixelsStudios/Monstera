@@ -143,4 +143,22 @@ class BehMoveToBlock : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Movement speed multiplier of the mob when using this AI Goal.
+     */
+    @SerializedName("speed_multiplier")
+    @Expose
+    var speedMultiplier: Number? = null
 }

@@ -179,7 +179,7 @@ class MonsteraConfig(
     var scriptUUID: String = UUID.randomUUID().toString(),
     var resUUID: String = UUID.randomUUID().toString(),
     var resModuleUUID: String = UUID.randomUUID().toString(),
-    var targetMcVersion: MutableList<Int> = mutableListOf(1, 21, 70),
+    var targetMcVersion: MutableList<Int> = mutableListOf(1, 26, 70),
     var scriptingVersion: String? = SERVER_SCRIPT_VERSION,
     var scriptingVanillaDataVersion: String? = VANILLA_DATA_SCRIPT_VERSION,
     var scriptingServerUiVersion: String? = SERVER_UI_SCRIPT_VERSION,
@@ -219,7 +219,7 @@ class MinecraftAddonPaths(
 )
 
 class MinecraftFormatVersions(
-    var behEntity: String = "1.21.70",
+    var behEntity: String = "1.26.70",
     var behItem: String = "1.10.0",
     var behAnim: String = "1.8.0",
     var behBlock: String = "1.21.70",
@@ -279,7 +279,7 @@ class Config(
         "build",
     ),
     var paths: AddonPaths = AddonPaths(behPath, resPath),
-    var targetMcVersion: MutableList<Int> = arrayListOf(1, 20, 70),
+    var targetMcVersion: MutableList<Int> = arrayListOf(1, 26, 70),
     var formatVersions: FormatVersions = FormatVersions(getVersionAsString(targetMcVersion)),
     var langFileBuilder: AddonLangFileBuilders = AddonLangFileBuilders(behPath, resPath),
     var scriptEntryFile: File = File(),

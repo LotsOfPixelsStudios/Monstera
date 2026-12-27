@@ -24,4 +24,11 @@ class Inventory : MonsteraRawFile() {
     @SerializedName("private")
     @Expose
     var private: Boolean? = null
+
+    /**
+     * If true, the entity's inventory can only be accessed by its owner or itself.
+     */
+    @SerializedName("restrict_to_owner")
+    @Expose
+    var restrictToOwner: Boolean? = null
 }

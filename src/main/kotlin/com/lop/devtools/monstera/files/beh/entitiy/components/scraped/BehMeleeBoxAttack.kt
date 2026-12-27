@@ -108,4 +108,98 @@ class BehMeleeBoxAttack : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * Defines the entity types this entity will attack.
+     */
+    @SerializedName("attack_types")
+    @Expose
+    var attackTypes: String? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * The attack reach of the mob will be a box with the size of the mobs bounds increased by this value
+     * in all horizontal directions.
+     */
+    @SerializedName("horizontal_reach")
+    @Expose
+    var horizontalReach: Number? = null
+
+    /**
+     * Time, in seconds, added to the attack path recalculation interval when the target is beyond
+     * "path_inner_boundary".
+     */
+    @SerializedName("inner_boundary_time_increase")
+    @Expose
+    var innerBoundaryTimeIncrease: Number? = null
+
+    /**
+     * Maximum base time, in seconds, before recalculating a new attack path to the target (before
+     * increases are applied).
+     */
+    @SerializedName("max_path_time")
+    @Expose
+    var maxPathTime: Number? = null
+
+    /**
+     * Minimum base time, in seconds, before recalculating a new attack path to the target (before
+     * increases are applied).
+     */
+    @SerializedName("min_path_time")
+    @Expose
+    var minPathTime: Number? = null
+
+    /**
+     * Time, in seconds, added to the attack path recalculation interval when the target is beyond
+     * "path_outer_boundary".
+     */
+    @SerializedName("outer_boundary_time_increase")
+    @Expose
+    var outerBoundaryTimeIncrease: Number? = null
+
+    /**
+     * Time, in seconds, added to the attack path recalculation interval when the mob cannot move along the
+     * current path.
+     */
+    @SerializedName("path_fail_time_increase")
+    @Expose
+    var pathFailTimeIncrease: Number? = null
+
+    /**
+     * Distance at which to increase attack path recalculation by "inner_boundary_time_increase".
+     */
+    @SerializedName("path_inner_boundary")
+    @Expose
+    var pathInnerBoundary: Number? = null
+
+    /**
+     * Distance at which to increase attack path recalculation by "outer_boundary_time_increase".
+     */
+    @SerializedName("path_outer_boundary")
+    @Expose
+    var pathOuterBoundary: Number? = null
+
+    /**
+     * Maximum rotation, in degrees, on the X-axis while the mob is trying to look at its target.
+     */
+    @SerializedName("x_max_rotation")
+    @Expose
+    var xMaxRotation: Number? = null
+
+    /**
+     * Maximum rotation, in degrees, on the Y-axis while the mob is trying to look at its target.
+     */
+    @SerializedName("y_max_head_rotation")
+    @Expose
+    var yMaxHeadRotation: Number? = null
 }

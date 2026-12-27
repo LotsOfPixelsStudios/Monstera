@@ -63,4 +63,29 @@ class BehPanic : MonsteraRawFile() {
         @Expose
         var rangeMax: Number? = null
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    @SerializedName("damage_sources")
+    @Expose
+    var damageSourcesData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * The list of damage sources that will cause this mob to panic.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun damageSources(vararg value: String) {
+        damageSourcesData = (damageSourcesData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

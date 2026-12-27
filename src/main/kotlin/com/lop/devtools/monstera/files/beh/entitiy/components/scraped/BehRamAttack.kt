@@ -87,4 +87,22 @@ class BehRamAttack : MonsteraRawFile() {
         var target: Subject? = null
             
     }
+
+    /**
+     * The modifier to knockback that babies have.
+     */
+    @SerializedName("baby_knockback_modifier")
+    @Expose
+    var babyKnockbackModifier: Number? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

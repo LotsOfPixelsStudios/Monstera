@@ -63,4 +63,43 @@ class Transformation : MonsteraRawFile() {
         var value: Number? = null
             
     }
+
+    @SerializedName("add")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var addData: Add? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * List of components to add to the entity after the transformation
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun add(value: Add.() -> Unit) {
+        addData = (addData ?: Add()).apply(value)
+    }
+
+    /**
+     * If this entity is owned by another entity, it should remain owned after transformation.
+     */
+    @SerializedName("keep_owner")
+    @Expose
+    var keepOwner: Boolean? = null
+
+    class Add : MonsteraRawFile() {
+
+        @SerializedName("component_groups")
+        @Expose
+        var componentGroupsData: MutableList<String>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * Names of component groups to add
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        @Components.VanillaComponentMarker
+        fun componentGroups(vararg value: String) {
+            componentGroupsData = (componentGroupsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+        }
+    }
 }
