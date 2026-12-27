@@ -21,12 +21,12 @@ annotation class MonsteraInvalidField
  * this annotation indicates code that should only be used for debug purposes, this can also mean that one might want to
  * retrieve this information for their plugin/feature to give a better debug message if a user of set code makes a mistake
  */
-@Target(AnnotationTarget.FIELD, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
+@Target(AnnotationTarget.PROPERTY, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
 @RequiresOptIn("This field/function/class contains/returns debug related information.", RequiresOptIn.Level.WARNING)
 annotation class DebugMarker
 
-@Target(AnnotationTarget.FIELD, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
+@Target(AnnotationTarget.PROPERTY, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
 @RequiresOptIn("This field should not be used within an addon", RequiresOptIn.Level.WARNING)
 annotation class MonsteraUnsafeField
@@ -38,7 +38,7 @@ annotation class HolidayCreatorFeature(val since: String = "current", val till: 
 @DslMarker
 annotation class MonsteraApi
 
-@Target(AnnotationTarget.FIELD, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
+@Target(AnnotationTarget.PROPERTY, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
 @RequiresOptIn(
     "Requires explicit opt in as this feature has a high probability of containing bugs, or can change rapidly",
