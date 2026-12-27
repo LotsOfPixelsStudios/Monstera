@@ -61,4 +61,18 @@ class Shareables : MonsteraRawFile() {
         @Expose
         var priority: Number? = null
     }
+
+    /**
+     * Number of this item considered extra that the entity wants to share.
+     */
+    @SerializedName("all_items_surplus_amount")
+    @Expose
+    var allItemsSurplusAmount: Number? = null
+
+    /**
+     * Number of this item this entity wants to share.
+     */
+    @SerializedName("all_items_want_amount")
+    @Expose
+    var allItemsWantAmount: Number? = null
 }

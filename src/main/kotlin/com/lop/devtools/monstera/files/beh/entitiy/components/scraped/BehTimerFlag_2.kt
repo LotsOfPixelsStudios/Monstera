@@ -1,5 +1,6 @@
 package com.lop.devtools.monstera.files.beh.entitiy.components.scraped
 
+import com.lop.devtools.monstera.files.beh.entitiy.data.EventTrigger
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
@@ -66,4 +67,26 @@ class BehTimerFlag_2 : MonsteraRawFile() {
         var target: Subject? = null
             
     }
+
+    @SerializedName("on_start")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onStartData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Event(s) to run when the goal starts.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onStart(value: EventTrigger.() -> Unit) {
+        onStartData = (onStartData ?: EventTrigger()).apply(value)
+    }
+
+    /**
+     * Whether the 'on_end' events run when another goal interrupts this goal before its duration elapses.
+     */
+    @SerializedName("trigger_on_end_when_interrupted")
+    @Expose
+    var triggerOnEndWhenInterrupted: Boolean? = null
 }

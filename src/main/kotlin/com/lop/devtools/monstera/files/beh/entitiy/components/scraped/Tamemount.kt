@@ -114,4 +114,11 @@ class Tamemount : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * The amount the entity's temper will increase when mounted.
+     */
+    @SerializedName("attempt_temper_mod")
+    @Expose
+    var attemptTemperMod: Number? = null
 }

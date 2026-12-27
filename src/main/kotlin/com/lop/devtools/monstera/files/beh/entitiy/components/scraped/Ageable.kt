@@ -1,5 +1,6 @@
 package com.lop.devtools.monstera.files.beh.entitiy.components.scraped
 
+import com.lop.devtools.monstera.files.beh.entitiy.data.BehEntityFilter
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
@@ -62,5 +63,38 @@ class Ageable : MonsteraRawFile() {
         @SerializedName("target")
         @Expose
         var target: Subject? = null
+    }
+
+    @SerializedName("interact_filters")
+    @Expose
+    var interactFiltersData: BehEntityFilter? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun interactFilters(value: BehEntityFilter.() -> Unit) {
+        interactFiltersData = (interactFiltersData ?: BehEntityFilter()).apply(value)
+    }
+
+    @SerializedName("pause_growth_items")
+    @Expose
+    var pauseGrowthItemsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun pauseGrowthItems(vararg value: String) {
+        pauseGrowthItemsData = (pauseGrowthItemsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    @SerializedName("reset_growth_items")
+    @Expose
+    var resetGrowthItemsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun resetGrowthItems(vararg value: String) {
+        resetGrowthItemsData = (resetGrowthItemsData ?: mutableListOf()).also { it.addAll(value.toList()) }
     }
 }

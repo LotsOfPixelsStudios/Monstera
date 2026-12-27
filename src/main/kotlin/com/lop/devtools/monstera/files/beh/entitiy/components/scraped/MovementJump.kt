@@ -14,4 +14,11 @@ class MovementJump : MonsteraRawFile() {
     fun jumpDelay(vararg value: Number) {
         jumpDelayData = (jumpDelayData ?: mutableListOf()).also { it.addAll(value.toList()) }
     }
+
+    /**
+     * The maximum number in degrees the mob can turn per tick.
+     */
+    @SerializedName("max_turn")
+    @Expose
+    var maxTurn: Number? = null
 }

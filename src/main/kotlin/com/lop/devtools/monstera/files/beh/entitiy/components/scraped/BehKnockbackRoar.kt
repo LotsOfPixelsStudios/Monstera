@@ -112,4 +112,22 @@ class BehKnockbackRoar : MonsteraRawFile() {
         @Expose
         var event: String? = null
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * The maximum height for vertical knockback.
+     */
+    @SerializedName("knockback_height_cap")
+    @Expose
+    var knockbackHeightCap: Number? = null
 }

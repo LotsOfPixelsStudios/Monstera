@@ -32,4 +32,12 @@ class Breathable: MonsteraRawFile() {
     @SerializedName("inhale_time")
     @Expose
     var inhaleTime: Number? = null
+
+    @SerializedName("suffocate_time")
+    @Expose
+    var suffocateTimeValue: Number? = null
+
+    @SerializedName("total_supply")
+    @Expose
+    var totalSupplyValue: Number? = null
 }

@@ -1,5 +1,10 @@
 package com.lop.devtools.monstera.files.beh.entitiy.components.scraped
 
+import com.google.gson.annotations.JsonAdapter
+import com.lop.devtools.monstera.addon.api.MonsteraBuildSetter
+import com.lop.devtools.monstera.files.MonsteraRawFileTypeAdapter
+import com.lop.devtools.monstera.files.beh.entitiy.components.Components
+import com.lop.devtools.monstera.files.beh.entitiy.data.EventTrigger
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import com.lop.devtools.monstera.files.MonsteraRawFile
@@ -48,4 +53,52 @@ class BehTempt : MonsteraRawFile() {
     @SerializedName("can_tempt_while_ridden")
     @Expose
     var canTemptWhileRidden: Boolean? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    @SerializedName("on_tempt_end")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onTemptEndData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Event to trigger when this mob stops being tempted.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onTemptEnd(value: EventTrigger.() -> Unit) {
+        onTemptEndData = (onTemptEndData ?: EventTrigger()).apply(value)
+    }
+
+    @SerializedName("on_tempt_start")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var onTemptStartData: EventTrigger? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Event to trigger when this mob starts being tempted.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun onTemptStart(value: EventTrigger.() -> Unit) {
+        onTemptStartData = (onTemptStartData ?: EventTrigger()).apply(value)
+    }
+
+    /**
+     * The distance at which the mob will stop following the player.
+     */
+    @SerializedName("stop_distance")
+    @Expose
+    var stopDistance: Number? = null
 }

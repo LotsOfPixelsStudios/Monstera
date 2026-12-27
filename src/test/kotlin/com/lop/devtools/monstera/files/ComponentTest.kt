@@ -2,6 +2,7 @@ package com.lop.devtools.monstera.files
 
 import com.google.gson.GsonBuilder
 import com.lop.devtools.monstera.files.beh.entitiy.BehEntity
+import com.lop.devtools.monstera.files.beh.entitiy.data.Subject
 import org.skyscreamer.jsonassert.JSONAssert
 import kotlin.test.Test
 
@@ -39,5 +40,68 @@ class ComponentTest {
 
         val gson = GsonBuilder().setPrettyPrinting().create()
         JSONAssert.assertEquals(gson.toJson(target), gson.toJson(entity), false)
+    }
+
+    @Test
+    fun newComponentsTest() {
+        val entity = BehEntity()
+        entity.components {
+            freezingImmune()
+            frictionModifier = 0.5
+            canFly { }
+            mobEffectImmunity {
+                mobEffects("freezing")
+            }
+            offspring {
+                offspringPairs = mutableMapOf("minecraft:horse" to "minecraft:horse")
+            }
+            onDeath {
+                event = "minecraft:start_death"
+                target = Subject.SELF
+            }
+            behTeleportToOwner {
+                priority = 1
+                filters {
+                    hasComponent(value = "minecraft:is_baby")
+                }
+            }
+            leashable {
+                presets {
+                    softDistance = 2
+                    filter {
+                        hasComponent(value = "minecraft:is_baby")
+                    }
+                }
+            }
+            behFloatTempt {
+                items("minecraft:snowball")
+                soundInterval {
+                    min = 1
+                    max = 2
+                }
+            }
+        }
+
+        val expected = """
+            {
+              "components": {
+                "minecraft:freezing_immune": {},
+                "minecraft:friction_modifier": { "value": 0.5 },
+                "minecraft:can_fly": {},
+                "minecraft:mob_effect_immunity": { "mob_effects": ["freezing"] },
+                "minecraft:offspring": { "offspring_pairs": { "minecraft:horse": "minecraft:horse" } },
+                "minecraft:on_death": { "event": "minecraft:start_death", "target": "self" },
+                "minecraft:behavior.teleport_to_owner": { "priority": 1, "filters": { "test": "has_component", "value": "minecraft:is_baby" } },
+                "minecraft:leashable": { "presets": [ { "soft_distance": 2, "filter": { "test": "has_component" } } ] },
+                "minecraft:behavior.float_tempt": {
+                  "items": ["minecraft:snowball"],
+                  "sound_interval": { "min": 1, "max": 2 }
+                }
+              }
+            }
+        """.trimIndent()
+
+        val gson = GsonBuilder().excludeFieldsWithoutExposeAnnotation().create()
+        JSONAssert.assertEquals(expected, gson.toJson(entity), false)
     }
 }

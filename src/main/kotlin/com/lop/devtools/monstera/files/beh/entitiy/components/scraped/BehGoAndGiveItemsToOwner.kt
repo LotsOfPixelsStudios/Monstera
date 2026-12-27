@@ -52,4 +52,37 @@ class BehGoAndGiveItemsToOwner : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Sets the desired distance to be reached before giving items to owner.
+     */
+    @SerializedName("reach_mob_distance")
+    @Expose
+    var reachMobDistance: Number? = null
+
+    /**
+     * Sets the throw force.
+     */
+    @SerializedName("throw_force")
+    @Expose
+    var throwForce: Number? = null
+
+    /**
+     * Sets the vertical throw multiplier that is applied on top of the throw force in the vertical
+     * direction.
+     */
+    @SerializedName("vertical_throw_mul")
+    @Expose
+    var verticalThrowMul: Number? = null
 }

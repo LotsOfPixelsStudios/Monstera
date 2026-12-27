@@ -16,4 +16,12 @@ class Attack : MonsteraRawFile() {
     @SerializedName("effect_duration")
     @Expose
     var effectDuration: Number? = null
+
+    /**
+     * Amplifier level (potion tier) of the status ailment applied to the damaged entity. Higher values
+     * increase the strength of the effect.
+     */
+    @SerializedName("effect_amplifier")
+    @Expose
+    var effectAmplifier: Number? = null
 }

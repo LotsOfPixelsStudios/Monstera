@@ -12,4 +12,11 @@ class MovementGlide : MonsteraRawFile() {
     @SerializedName("speed_when_turning")
     @Expose
     var speedWhenTurning: Number? = null
+
+    /**
+     * The maximum number in degrees the mob can turn per tick.
+     */
+    @SerializedName("max_turn")
+    @Expose
+    var maxTurn: Number? = null
 }

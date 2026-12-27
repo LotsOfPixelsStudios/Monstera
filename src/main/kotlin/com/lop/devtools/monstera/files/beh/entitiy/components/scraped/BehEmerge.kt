@@ -44,4 +44,26 @@ class BehEmerge : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Time in seconds the mob has to wait before using the goal again
+     */
+    @SerializedName("cooldown_time")
+    @Expose
+    var cooldownTime: Number? = null
+
+    @SerializedName("priority")
+    @Expose
+    var priority: Number? = null
 }

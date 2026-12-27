@@ -105,4 +105,23 @@ class BehGoHome : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * Distance in blocks that the mob is considered close enough to the end of the current path. A new
+     * path will then be calculated to continue toward home.
+     */
+    @SerializedName("calculate_new_path_radius")
+    @Expose
+    var calculateNewPathRadius: Number? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

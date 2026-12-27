@@ -65,4 +65,22 @@ class BehStalkAndPounceOnTarget : MonsteraRawFile() {
     fun stuckBlocks(value: BehEntityFilter.() -> Unit) {
         stuckBlocksData = (stuckBlocksData ?: BehEntityFilter()).apply(value)
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Allows the actor to be set to persist upon targeting a player
+     */
+    @SerializedName("set_persistent")
+    @Expose
+    var setPersistent: Boolean? = null
 }

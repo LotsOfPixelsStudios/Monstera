@@ -41,5 +41,8 @@ class MobEffect : MonsteraRawFile() {
     @SerializedName("cooldown_time")
     @Expose
     var cooldownTime: Number? = null
-        
+
+    @SerializedName("ambient")
+    @Expose
+    var ambient: Boolean? = null
 }

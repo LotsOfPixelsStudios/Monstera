@@ -56,4 +56,66 @@ class BehPlay : MonsteraRawFile() {
             filtersData = (filtersData ?: BehEntityFilter()).apply(value)
         }
     }
+
+    /**
+     * Percent chance that the mob will start this goal, from 0 to 1.
+     */
+    @SerializedName("chance_to_start")
+    @Expose
+    var chanceToStart: Number? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * The distance (in blocks) that the mob tries to be in range of the friend it's following.
+     */
+    @SerializedName("follow_distance")
+    @Expose
+    var followDistance: Number? = null
+
+    @SerializedName("friend_search_area")
+    @Expose
+    var friendSearchAreaData: MutableList<Number>? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * The dimensions of the AABB used to search for a potential friend to play with.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun friendSearchArea(vararg value: Number) {
+        friendSearchAreaData = (friendSearchAreaData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * The max amount of seconds that the mob will play for before exiting the Goal.
+     */
+    @SerializedName("max_play_duration_seconds")
+    @Expose
+    var maxPlayDurationSeconds: Number? = null
+
+    /**
+     * The height (in blocks) that the mob will search within to find a random position position to move
+     * to. Must be at least 1.
+     */
+    @SerializedName("random_pos_search_height")
+    @Expose
+    var randomPosSearchHeight: Number? = null
+
+    /**
+     * The distance (in blocks) on ground that the mob will search within to find a random position to move
+     * to. Must be at least 1.
+     */
+    @SerializedName("random_pos_search_range")
+    @Expose
+    var randomPosSearchRange: Number? = null
 }

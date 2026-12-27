@@ -495,6 +495,77 @@ class BehEntity : MonsteraBuildableFile, MonsteraRawFile() {
      *     behSonicBoom { }
      *     behInvestigateSuspiciousLocation { }
      *     behSniff { }
+     *
+     *     //new components 1.26
+     *     airDragModifier = 1.0
+     *     applyKnockbackRules { }
+     *     behAquaticChargeAttack { }
+     *     behBreakDoor { }
+     *     behDoorInteract { }
+     *     behFireAtTarget { }
+     *     behFloatTempt { }
+     *     behFollowTargetLeader { }
+     *     behHover { }
+     *     behJumpAroundTarget { }
+     *     behMoveAroundTarget { }
+     *     behMoveToLava { }
+     *     behMoveToPoi { }
+     *     behPlaceBlock { }
+     *     behRestrictSun { }
+     *     behSwimUpForBreath { }
+     *     behTakeBlock { }
+     *     behTeleportToOwner { }
+     *     behTransportItems { }
+     *     behUseKineticWeapon { }
+     *     blockMovementSlowdownImmunity { }
+     *     bodyRotationAlwaysFollowsHead()
+     *     bodyRotationBlocked()
+     *     bounciness = 0.0
+     *     bucketable()
+     *     canStandOnBrittleIce()
+     *     canStandOnPowderSnow()
+     *     cannotBeAttacked()
+     *     dashAction { }
+     *     dimensionBound()
+     *     entityArmorEquipmentSlotMapping { }
+     *     floatsInLiquid()
+     *     freeCameraControlled { }
+     *     freezingImmune()
+     *     freezingVulnerable()
+     *     frictionModifier = 1.0
+     *     ignoreCannotBeAttacked { }
+     *     isCollidable()
+     *     leashableTo { }
+     *     lookedAt { }
+     *     memorySensorGameEvent()
+     *     mobEffectImmunity { }
+     *     navigationSwim { }
+     *     notPickableFromInside()
+     *     npc { }
+     *     offspring { }
+     *     onDeath { }
+     *     onEquipmentChanged { }
+     *     onIgnite { }
+     *     onStartLanding { }
+     *     onStartTakeoff { }
+     *     peek { }
+     *     pushableByBlock()
+     *     pushableByEntity { }
+     *     reflectProjectiles { }
+     *     rendersWhenInvisible()
+     *     rotationAxisAligned()
+     *     rotationLockedToVehicle()
+     *     spawnEggInteraction()
+     *     spawnOnDeath { }
+     *     tickWorld { }
+     *     transient()
+     *     underwaterMountBreathing()
+     *     usesLegacyAmbientSounds()
+     *     usesLegacyFriction()
+     *     usesUniformAirDrag()
+     *     verticalMovementAction { }
+     *     wantsJockey()
+     *     witherTargetHighestDamage { }
      * }
      * ```
      */

@@ -63,4 +63,44 @@ class BehNearestPrioritizedAttackableTarget : MonsteraRawFile() {
     @SerializedName("must_reach")
     @Expose
     var mustReach: Boolean? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * If true, this mob will also attack mobs that hurt its owner.
+     */
+    @SerializedName("hurt_owner")
+    @Expose
+    var hurtOwner: Boolean? = null
+
+    /**
+     * Determines the amount of time in seconds that this mob will look for a target before forgetting
+     * about it and looking for a new one when the target isn't visible any more
+     */
+    @SerializedName("must_see_forget_duration")
+    @Expose
+    var mustSeeForgetDuration: Number? = null
+
+    /**
+     * How many ticks to wait between scanning for a target.
+     */
+    @SerializedName("scan_interval")
+    @Expose
+    var scanInterval: Number? = null
+
+    /**
+     * Allows the actor to be set to persist upon targeting a player
+     */
+    @SerializedName("set_persistent")
+    @Expose
+    var setPersistent: Boolean? = null
 }

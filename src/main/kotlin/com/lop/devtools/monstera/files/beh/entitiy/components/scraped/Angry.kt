@@ -149,4 +149,16 @@ class Angry : MonsteraRawFile() {
         @Expose
         var rangeMax: Number? = null
     }
+
+    @SerializedName("broadcast_anger")
+    @Expose
+    var broadcastAngerValue: Boolean? = null
+
+    @SerializedName("broadcast_anger_when_dying")
+    @Expose
+    var broadcastAngerWhenDying: Boolean? = null
+
+    @SerializedName("broadcast_range")
+    @Expose
+    var broadcastRangeValue: Number? = null
 }

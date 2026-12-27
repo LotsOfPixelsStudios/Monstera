@@ -63,4 +63,15 @@ class BehNap : MonsteraRawFile() {
     fun wakeMobExceptions(value: BehEntityFilter.() -> Unit) {
         wakeMobExceptionsData = (wakeMobExceptionsData ?: BehEntityFilter()).apply(value)
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

@@ -64,4 +64,22 @@ class BehDig : MonsteraRawFile() {
         @Expose
         var target: Subject? = null
     }
+
+    /**
+     * If true, this behavior can run when this entity is named. Otherwise not.
+     */
+    @SerializedName("allow_dig_when_named")
+    @Expose
+    var allowDigWhenNamed: Boolean? = null
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
 }

@@ -29,4 +29,22 @@ class BehDrinkMilk : MonsteraRawFile() {
     fun filters(value: BehEntityFilter.() -> Unit) {
         filtersData = (filtersData ?: BehEntityFilter()).apply(value)
     }
+
+    @SerializedName("control_flags")
+    @Expose
+    var controlFlagsData: MutableList<String>? = null
+        @MonsteraBuildSetter set
+
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun controlFlags(vararg value: String) {
+        controlFlagsData = (controlFlagsData ?: mutableListOf()).also { it.addAll(value.toList()) }
+    }
+
+    /**
+     * Time (in seconds) that the goal is on cooldown before it can be used again.
+     */
+    @SerializedName("cooldown_seconds")
+    @Expose
+    var cooldownSeconds: Number? = null
 }

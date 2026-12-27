@@ -25,7 +25,13 @@ enum class Subject {
     TARGET,
 
     @SerializedName("baby")
-    BABY;
+    BABY,
+
+    @SerializedName("holder")
+    HOLDER,
+
+    @SerializedName("item")
+    ITEM;
 
     override fun toString(): String {
         return super.toString().lowercase()
