@@ -50,6 +50,9 @@ class ResEntityScripts : MonsteraRawFile() {
         }
     }
 
+    /**
+     * scales the whole entity, molang expression
+     */
     @SerializedName("scale")
     @Expose
     var scale: String? = null
@@ -61,4 +64,63 @@ class ResEntityScripts : MonsteraRawFile() {
     @SerializedName("scaleY")
     @Expose
     var scaleY: Any? = null
+
+    @SerializedName("scaleZ")
+    @Expose
+    var scaleZ: Any? = null
+
+    /**
+     * molang expression, the held items are not rendered while it evaluates to true
+     *
+     * ```
+     * hideHeldItems = "variable.has_absorbed_tnt"
+     * ```
+     */
+    @SerializedName("hide_held_items")
+    @Expose
+    var hideHeldItems: String? = null
+
+    /**
+     * molang expression, keeps updating effects (particles, sounds) while the entity is not on screen
+     *
+     * ```
+     * shouldUpdateEffectsOffscreen = "1.0"
+     * ```
+     */
+    @SerializedName("should_update_effects_offscreen")
+    @Expose
+    var shouldUpdateEffectsOffscreen: String? = null
+
+    /**
+     * molang expression, keeps updating bones and effects while the entity is not on screen
+     *
+     * ```
+     * shouldUpdateBonesAndEffectsOffscreen = "1.0"
+     * ```
+     */
+    @SerializedName("should_update_bones_and_effects_offscreen")
+    @Expose
+    var shouldUpdateBonesAndEffectsOffscreen: String? = null
+
+    @SerializedName("variables")
+    @Expose
+    var variablesData: MutableMap<String, String>? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * sets the accessibility of a variable, e.g. to make it readable by attachables, can be called multiple times
+     *
+     * ```
+     * variable("variable.attack_time")
+     * ```
+     *
+     * @param name full name of the variable
+     * @param access accessibility of the variable
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun variable(name: String, access: String = "public") {
+        variablesData = (variablesData ?: mutableMapOf()).apply {
+            put(name, access)
+        }
+    }
 }

@@ -68,7 +68,35 @@ class PlacementFilter : MonsteraRawFile() {
         }
     }
     
+    /**
+     * block descriptor, filter blocks by name, states or tags
+     */
     class TagFilter {
+        @SerializedName("name")
+        @Expose
+        var name: String? = null
+
+        @SerializedName("states")
+        @Expose
+        var statesData: MutableMap<String, Any>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * ```
+         * state("minecraft:vertical_half", "top")
+         * ```
+         */
+        fun state(name: String, value: String) = putState(name, value)
+
+        fun state(name: String, value: Int) = putState(name, value)
+
+        fun state(name: String, value: Boolean) = putState(name, value)
+
+        @OptIn(MonsteraBuildSetter::class)
+        private fun putState(name: String, value: Any) {
+            statesData = (statesData ?: mutableMapOf()).apply { put(name, value) }
+        }
+
         @SerializedName("tags")
         @Expose
         var tagsData: String? = null

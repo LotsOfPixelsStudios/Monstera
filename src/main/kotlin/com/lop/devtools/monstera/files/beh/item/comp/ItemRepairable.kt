@@ -29,11 +29,31 @@ open class ItemRepairable : MonsteraRawFile() {
     open class RepairItem : MonsteraRawFile() {
         @SerializedName("items")
         @Expose
-        var items: MutableList<String>? = null
+        var itemsData: MutableList<Any>? = null
             @MonsteraBuildSetter set
 
+        @Suppress("UNCHECKED_CAST")
+        var items: MutableList<String>?
+            get() = itemsData as MutableList<String>?
+            @MonsteraBuildSetter set(value) {
+                itemsData = value as MutableList<Any>?
+            }
+
         fun items(vararg item: String) {
-            items = (items ?: mutableListOf()).apply { addAll(item) }
+            itemsData = (itemsData ?: mutableListOf()).apply { addAll(item) }
+        }
+
+        /**
+         * adds all items matching the tags, can be called multiple times
+         *
+         * ```
+         * itemTags(Query.anyTag("minecraft:planks"))
+         * ```
+         */
+        fun itemTags(query: String) {
+            itemsData = (itemsData?.toMutableList() ?: mutableListOf()).apply {
+                add(ItemDigger.Block().apply { tags = query })
+            }
         }
 
         @SerializedName("repair_amount")

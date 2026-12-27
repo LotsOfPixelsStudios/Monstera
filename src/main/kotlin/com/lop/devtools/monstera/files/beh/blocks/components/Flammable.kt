@@ -11,4 +11,11 @@ class Flammable {
     @SerializedName("destroy_chance_modifier")
     @Expose
     var destroyChanceModifier: Number? = null
+
+    /**
+     * `always` or `never`
+     */
+    @SerializedName("lava_flammable")
+    @Expose
+    var lavaFlammable: String? = null
 }

@@ -19,8 +19,11 @@ enum class BiomeTag {
     CHERRY_GROVE,
     @SerializedName("cold")
     COLD,
-    @SerializedName("crimson_forrest")
+    @Deprecated("typo in the name", ReplaceWith("CRIMSON_FOREST"))
+    @SerializedName("crimson_forest")
     CRIMON_FORREST,
+    @SerializedName("crimson_forest")
+    CRIMSON_FOREST,
     @SerializedName("dark_oak")
     DARK_OAK,
     @SerializedName("deep")
@@ -61,8 +64,11 @@ enum class BiomeTag {
     LUKEWARM,
     @SerializedName("lush_caves")
     LUSH_CAVES,
-    @SerializedName("mangrove_spwamp")
+    @Deprecated("typo in the name", ReplaceWith("MANGROVE_SWAMP"))
+    @SerializedName("mangrove_swamp")
     MANGROVE_SPWAMP,
+    @SerializedName("mangrove_swamp")
+    MANGROVE_SWAMP,
     @SerializedName("mega")
     MEGA,
     @SerializedName("mesa")
@@ -79,8 +85,11 @@ enum class BiomeTag {
     NETHER,
     @SerializedName("nether_wastes")
     NETHER_WASTES,
-    @SerializedName("netherwart_forrest")
+    @Deprecated("typo in the name", ReplaceWith("NETHERWART_FOREST"))
+    @SerializedName("netherwart_forest")
     NTHERWART_FORREST,
+    @SerializedName("netherwart_forest")
+    NETHERWART_FOREST,
     @SerializedName("no_legacy_worldgen")
     NO_LEGACY_WORLDGEN,
     @SerializedName("ocean")
@@ -134,5 +143,85 @@ enum class BiomeTag {
     @SerializedName("warm")
     WARM,
     @SerializedName("warped_forest")
-    WARPED_FOREST;
+    WARPED_FOREST,
+    @SerializedName("bamboo")
+    BAMBOO,
+    @SerializedName("dappled_forest")
+    DAPPLED_FOREST,
+    @SerializedName("fast_fishing")
+    FAST_FISHING,
+    @SerializedName("has_structure_abandoned_camp")
+    HAS_STRUCTURE_ABANDONED_CAMP,
+    @SerializedName("has_structure_trail_ruins")
+    HAS_STRUCTURE_TRAIL_RUINS,
+    @SerializedName("high_seas")
+    HIGH_SEAS,
+    @SerializedName("hosted_ores")
+    HOSTED_ORES,
+    @SerializedName("ice_caves")
+    ICE_CAVES,
+    @SerializedName("intrusive_deposits")
+    INTRUSIVE_DEPOSITS,
+    @SerializedName("legacy")
+    LEGACY,
+    @SerializedName("meadow")
+    MEADOW,
+    @SerializedName("mountains")
+    MOUNTAINS,
+    @SerializedName("no_dirt")
+    NO_DIRT,
+    @SerializedName("no_glow_lichen")
+    NO_GLOW_LICHEN,
+    @SerializedName("no_granite")
+    NO_GRANITE,
+    @SerializedName("oak_forest")
+    OAK_FOREST,
+    @SerializedName("pale_garden")
+    PALE_GARDEN,
+    @SerializedName("slime")
+    SLIME,
+    @SerializedName("spawns_cold_variant_farm_animals")
+    SPAWNS_COLD_VARIANT_FARM_ANIMALS,
+    @SerializedName("spawns_cold_variant_frogs")
+    SPAWNS_COLD_VARIANT_FROGS,
+    @SerializedName("spawns_gold_rabbits")
+    SPAWNS_GOLD_RABBITS,
+    @SerializedName("spawns_jungle_mobs")
+    SPAWNS_JUNGLE_MOBS,
+    @SerializedName("spawns_mesa_mobs")
+    SPAWNS_MESA_MOBS,
+    @SerializedName("spawns_more_frequent_drowned")
+    SPAWNS_MORE_FREQUENT_DROWNED,
+    @SerializedName("spawns_nether_mobs")
+    SPAWNS_NETHER_MOBS,
+    @SerializedName("spawns_polar_bears_on_alternate_blocks")
+    SPAWNS_POLAR_BEARS_ON_ALTERNATE_BLOCKS,
+    @SerializedName("spawns_reduced_water_ambient_mobs")
+    SPAWNS_REDUCED_WATER_AMBIENT_MOBS,
+    @SerializedName("spawns_river_mobs")
+    SPAWNS_RIVER_MOBS,
+    @SerializedName("spawns_savanna_mobs")
+    SPAWNS_SAVANNA_MOBS,
+    @SerializedName("spawns_slimes_on_surface")
+    SPAWNS_SLIMES_ON_SURFACE,
+    @SerializedName("spawns_snow_foxes")
+    SPAWNS_SNOW_FOXES,
+    @SerializedName("spawns_tropical_fish_at_any_height")
+    SPAWNS_TROPICAL_FISH_AT_ANY_HEIGHT,
+    @SerializedName("spawns_warm_variant_farm_animals")
+    SPAWNS_WARM_VARIANT_FARM_ANIMALS,
+    @SerializedName("spawns_warm_variant_frogs")
+    SPAWNS_WARM_VARIANT_FROGS,
+    @SerializedName("spawns_white_rabbits")
+    SPAWNS_WHITE_RABBITS,
+    @SerializedName("spawns_without_patrols")
+    SPAWNS_WITHOUT_PATROLS,
+    @SerializedName("sulfur_caves")
+    SULFUR_CAVES,
+    @SerializedName("surface_mineshaft")
+    SURFACE_MINESHAFT,
+    @SerializedName("swamp_water_huge_mushroom")
+    SWAMP_WATER_HUGE_MUSHROOM,
+    @SerializedName("temperate_ocean")
+    TEMPERATE_OCEAN;
 }

@@ -28,4 +28,20 @@ class Transformation : MonsteraRawFile() {
     fun scale(x: Number, y: Number, z: Number) {
         scale = mutableListOf(x, y, z)
     }
+
+    @SerializedName("rotation_pivot")
+    @Expose
+    var rotationPivot: MutableList<Number>? = null
+
+    fun rotationPivot(x: Number, y: Number, z: Number) {
+        rotationPivot = mutableListOf(x, y, z)
+    }
+
+    @SerializedName("scale_pivot")
+    @Expose
+    var scalePivot: MutableList<Number>? = null
+
+    fun scalePivot(x: Number, y: Number, z: Number) {
+        scalePivot = mutableListOf(x, y, z)
+    }
 }

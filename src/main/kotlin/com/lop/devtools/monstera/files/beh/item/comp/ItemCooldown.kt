@@ -12,4 +12,11 @@ class ItemCooldown : MonsteraRawFile() {
     @SerializedName("duration")
     @Expose
     var duration: Number? = null
+
+    /**
+     * the action which triggers the cooldown, "use" or "attack"
+     */
+    @SerializedName("type")
+    @Expose
+    var type: String? = null
 }

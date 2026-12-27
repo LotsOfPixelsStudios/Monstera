@@ -22,7 +22,24 @@ class ItemFood : MonsteraRawFile() {
 
     @SerializedName("saturation_modifier")
     @Expose
+    var saturationModifierData: Number? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * preset for the saturation modifier, written as its numeric value
+     */
+    @OptIn(MonsteraBuildSetter::class)
     var saturationModifier: Saturation? = null
+        set(value) {
+            field = value
+            saturationModifierData = value?.value
+        }
+
+    @OptIn(MonsteraBuildSetter::class)
+    fun saturationModifier(value: Number) {
+        saturationModifier = null
+        saturationModifierData = value
+    }
 
     @SerializedName("effects")
     @Expose
@@ -32,6 +49,8 @@ class ItemFood : MonsteraRawFile() {
 
     /**
      * adds an effect when the item is eaten, can be called multiple times
+     *
+     * note: not part of the item schema of current format versions, only legacy items support effects
      */
     @OptIn(MonsteraBuildSetter::class)
     fun effect(data: Effect.() -> Unit) {
@@ -57,13 +76,13 @@ class ItemFood : MonsteraRawFile() {
     }
 }
 
-enum class Saturation {
-    POOR,
-    LOW,
-    NORMAL,
-    GOOD,
-    MAX,
-    SUPERNATURAL;
+enum class Saturation(val value: Double) {
+    POOR(0.1),
+    LOW(0.3),
+    NORMAL(0.6),
+    GOOD(0.8),
+    MAX(1.0),
+    SUPERNATURAL(1.2);
 
     override fun toString(): String {
         return super.toString().lowercase()

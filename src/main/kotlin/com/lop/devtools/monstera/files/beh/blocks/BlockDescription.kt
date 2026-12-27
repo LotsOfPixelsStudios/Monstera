@@ -50,6 +50,36 @@ class BlockDescription: MonsteraRawFile() {
         }
     }
 
+    @SerializedName("traits")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var traitsData: BlockTraits? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * add vanilla states and behaviour to the block
+     *
+     * ```
+     * traits {
+     *     placementDirection {
+     *         enabledStates("minecraft:cardinal_direction")
+     *         yRotationOffset = 180
+     *     }
+     *     placementPosition { enabledStates("minecraft:vertical_half") }
+     *     connection { enabledStates("minecraft:cardinal_connections") }
+     *     multiBlock {
+     *         enabledStates("minecraft:multi_block_part")
+     *         direction = Face.UP
+     *         parts = 2
+     *     }
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun traits(data: BlockTraits.() -> Unit) {
+        traitsData = (traitsData ?: BlockTraits()).apply(data)
+    }
+
     @SerializedName("permutations")
     @Expose
     @JsonAdapter(MonsteraListFileTypeAdapter::class)

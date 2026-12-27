@@ -9,6 +9,7 @@ import com.lop.devtools.monstera.addon.Addon
 import com.lop.devtools.monstera.addon.api.MonsteraBuildSetter
 import com.lop.devtools.monstera.addon.api.MonsteraBuildableFile
 import com.lop.devtools.monstera.addon.molang.Molang
+import com.lop.devtools.monstera.addon.molang.Query
 import com.lop.devtools.monstera.files.MonsteraBuilder
 import com.lop.devtools.monstera.files.MonsteraRawFile
 import com.lop.devtools.monstera.files.MonsteraRawFileTypeAdapter
@@ -81,6 +82,7 @@ class ResAttachable : MonsteraBuildableFile, MonsteraRawFile() {
      *          parentSetup = "v.chest_layer_visible = 0.0;"
      *      }
      *      renderController("controller.render.armor")
+     *      item("minecraft:my_item", Query("query.owner_identifier == 'minecraft:player'"))
      * }
      * ```
      */
@@ -93,6 +95,27 @@ class ResAttachable : MonsteraBuildableFile, MonsteraRawFile() {
         @SerializedName("identifier")
         @Expose
         var identifier: String? = null
+
+        @SerializedName("item")
+        @Expose
+        var itemData: MutableMap<String, String>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * binds the attachable to an item, only needed if the identifier of the attachable differs from the
+         * identifier of the item, can be called multiple times
+         *
+         * ```
+         * item("minecraft:diamond_boots", Query("query.owner_identifier == 'minecraft:player'"))
+         * ```
+         *
+         * @param itemIdentifier the identifier of the item
+         * @param condition when this attachable is used for the item
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun item(itemIdentifier: String, condition: Molang = Query.True) {
+            itemData = (itemData ?: mutableMapOf()).apply { put(itemIdentifier, condition.data) }
+        }
 
         @SerializedName("materials")
         @Expose
@@ -202,6 +225,21 @@ class ResAttachable : MonsteraBuildableFile, MonsteraRawFile() {
         @SerializedName("enchanted")
         @Expose
         var enchanted: String? = null
+
+        /**
+         * adds a material with a custom name, can be called multiple times
+         *
+         * ```
+         * material("glow", "entity_emissive")
+         * ```
+         */
+        fun material(name: String, material: String) {
+            when (name) {
+                "default" -> default = material
+                "enchanted" -> enchanted = material
+                else -> additionalKeys = (additionalKeys ?: emptyMap()) + (name to material)
+            }
+        }
     }
 
     open class Textures: MonsteraRawFile() {
@@ -212,12 +250,41 @@ class ResAttachable : MonsteraBuildableFile, MonsteraRawFile() {
         @SerializedName("enchanted")
         @Expose
         var enchanted: String? = null
+
+        /**
+         * adds a texture with a custom name, can be called multiple times
+         *
+         * ```
+         * texture("bow_pulling_0", "textures/items/bow_pulling_0")
+         * ```
+         */
+        fun texture(name: String, path: String) {
+            when (name) {
+                "default" -> default = path
+                "enchanted" -> enchanted = path
+                else -> additionalKeys = (additionalKeys ?: emptyMap()) + (name to path)
+            }
+        }
     }
 
     open class Geometry: MonsteraRawFile() {
         @SerializedName("default")
         @Expose
         var default: String? = null
+
+        /**
+         * adds a geometry with a custom name, can be called multiple times
+         *
+         * ```
+         * geometry("bow_pulling_0", "geometry.bow_pulling_0")
+         * ```
+         */
+        fun geometry(name: String, geoID: String) {
+            when (name) {
+                "default" -> default = geoID
+                else -> additionalKeys = (additionalKeys ?: emptyMap()) + (name to geoID)
+            }
+        }
     }
 
     open class Scripts: MonsteraRawFile() {
@@ -230,8 +297,42 @@ class ResAttachable : MonsteraBuildableFile, MonsteraRawFile() {
          * call multiple times
          */
         @OptIn(MonsteraBuildSetter::class)
-        fun animate(name: String, query: Molang) {
+        fun animate(name: String, query: Molang = Query.True) {
             animateData = (animateData ?: mutableListOf()).apply { add(mutableMapOf(name to query.data)) }
+        }
+
+        @SerializedName("initialize")
+        @Expose
+        var initializeData: MutableList<String>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * molang executed once when the attachable is created, can be called multiple times
+         *
+         * ```
+         * initializeEntry("variable.main_hand_first_person_pos_x = 5.3;")
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun initializeEntry(entry: String) {
+            initializeData = (initializeData ?: mutableListOf()).apply { add(entry) }
+        }
+
+        @SerializedName("pre_animation")
+        @Expose
+        var preAnimationData: MutableList<String>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * molang executed before the animations are processed, can be called multiple times
+         *
+         * ```
+         * preAnimationEntry("variable.is_blocking = query.blocking;")
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun preAnimationEntry(entry: String) {
+            preAnimationData = (preAnimationData ?: mutableListOf()).apply { add(entry) }
         }
 
         @SerializedName("parent_setup")

@@ -15,7 +15,7 @@ class ItemEnchantable : MonsteraRawFile() {
 }
 
 enum class EnchantableSlot {
-                           @SerializedName("armor_feet")
+    @SerializedName("armor_feet")
     ARMOR_FEET,
     @SerializedName("armor_torso")
     ARMOR_TORSO,
@@ -23,9 +23,9 @@ enum class EnchantableSlot {
     ARMOR_HEAD,
     @SerializedName("armor_legs")
     ARMOR_LEGS,
-    @SerializedName("armor_axe")
+    @SerializedName("axe")
     AXE,
-    @SerializedName("armor_bow")
+    @SerializedName("bow")
     BOW,
     @SerializedName("cosmetic_head")
     COSMETIC_HEAD,
@@ -50,7 +50,21 @@ enum class EnchantableSlot {
     @SerializedName("sword")
     SWORD,
     @SerializedName("all")
-    ALL;
+    ALL,
+    @SerializedName("none")
+    NONE,
+    @SerializedName("spear")
+    SPEAR,
+    @SerializedName("melee_spear")
+    MELEE_SPEAR,
+    @SerializedName("carrot_stick")
+    CARROT_STICK,
+    @SerializedName("g_armor")
+    G_ARMOR,
+    @SerializedName("g_tool")
+    G_TOOL,
+    @SerializedName("g_digging")
+    G_DIGGING;
 
     override fun toString(): String {
         return super.toString().lowercase()

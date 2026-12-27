@@ -11,6 +11,7 @@ import com.lop.devtools.monstera.addon.api.MonsteraBuildableFile
 import com.lop.devtools.monstera.files.MonsteraBuilder
 import com.lop.devtools.monstera.files.MonsteraListFileTypeAdapter
 import com.lop.devtools.monstera.files.MonsteraRawFile
+import com.lop.devtools.monstera.files.beh.entitiy.data.BehEntityFilter
 import com.lop.devtools.monstera.files.beh.tables.shared.BehTableFun
 import com.lop.devtools.monstera.files.sanitiseFilename
 import com.lop.devtools.monstera.getMonsteraLogger
@@ -37,6 +38,13 @@ class BehEconomyTrades: MonsteraBuildableFile, MonsteraRawFile() {
         )
         return Result.success(target)
     }
+
+    /**
+     * optional, like "1.26.10"
+     */
+    @SerializedName("format_version")
+    @Expose
+    var formatVersion: String? = null
 
     @SerializedName("tiers")
     @Expose
@@ -237,12 +245,119 @@ class BehEconomyTrades: MonsteraBuildableFile, MonsteraRawFile() {
         @SerializedName("price_multiplier")
         @Expose
         var priceMultiplier: Number? = null
+
+        @SerializedName("functions")
+        @Expose
+        var functionData: MutableList<Any>? = null
+            @MonsteraBuildSetter set
+
+        @OptIn(MonsteraBuildSetter::class)
+        fun functions(data: BehTableFun.() -> Unit) {
+            functionData = (functionData ?: mutableListOf()).apply { addAll(BehTableFun().apply(data).functionData) }
+        }
+
+        @SerializedName("filters")
+        @Expose
+        var filtersData: BehEntityFilter? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * entity filters which the trader has to pass for this item
+         *
+         * ```
+         * filters {
+         *     isMarkVariant(value = 0)
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun filters(value: BehEntityFilter.() -> Unit) {
+            filtersData = (filtersData ?: BehEntityFilter()).apply(value)
+        }
+
+        @SerializedName("choice")
+        @Expose
+        @JsonAdapter(MonsteraListFileTypeAdapter::class)
+        var choiceData: MutableList<Want>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * one of the choices is picked randomly, can be called multiple times,
+         * don't set an item on the surrounding want
+         *
+         * ```
+         * want {
+         *     choice { item = "minecraft:coal" }
+         *     choice { item = "minecraft:iron_ingot" }
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun choice(data: Want.() -> Unit) {
+            choiceData = (choiceData ?: mutableListOf()).apply { add(Want().apply(data)) }
+        }
     }
 
     open class Give : MonsteraRawFile() {
         @SerializedName("item")
         @Expose
         var item: String? = null
+
+        @SerializedName("quantity")
+        @Expose
+        var quantityData: Any? = null
+            @MonsteraBuildSetter set
+
+        @OptIn(MonsteraBuildSetter::class)
+        fun quantity(value: Int) {
+            quantityData = value
+        }
+
+        @OptIn(MonsteraBuildSetter::class)
+        fun quantity(min: Int, max: Int) {
+            quantityData = mutableMapOf("min" to min, "max" to max)
+        }
+
+        @SerializedName("filters")
+        @Expose
+        var filtersData: BehEntityFilter? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * entity filters which the trader has to pass for this item
+         *
+         * ```
+         * filters {
+         *     isMarkVariant(value = 0)
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun filters(value: BehEntityFilter.() -> Unit) {
+            filtersData = (filtersData ?: BehEntityFilter()).apply(value)
+        }
+
+        @SerializedName("choice")
+        @Expose
+        @JsonAdapter(MonsteraListFileTypeAdapter::class)
+        var choiceData: MutableList<Give>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * one of the choices is picked randomly, can be called multiple times,
+         * don't set an item on the surrounding give
+         *
+         * ```
+         * give {
+         *     choice { item = "minecraft:map" }
+         *     choice { item = "minecraft:compass" }
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun choice(data: Give.() -> Unit) {
+            choiceData = (choiceData ?: mutableListOf()).apply { add(Give().apply(data)) }
+        }
 
         @SerializedName("functions")
         @Expose
@@ -277,6 +392,13 @@ class BehEconomyTrades: MonsteraBuildableFile, MonsteraRawFile() {
          *     functionFillContainer("loot_tables/chests/simple_dungeon.json")
          *     functionExplorationMap("fortress")
          *     functionFurnaceSmelt()
+         *     functionSetPotion("water_breathing")
+         *     functionSetStewEffect(0, 3)
+         *     functionSetOminousBottleAmplifier(0, 1)
+         *     functionSetArmorTrim("copper", "flow")
+         *     functionRandomDye()
+         *     functionExplosionDecay()
+         *     withConditions({ conditionEntityProperties(onFire = true) }) { functionFurnaceSmelt() }
          * }
          * ```
          */

@@ -124,6 +124,7 @@ class BehItemComponents : MonsteraRawFile() {
      * ```
      */
     @OptIn(MonsteraBuildSetter::class)
+    @Deprecated("Not part of current format versions", ReplaceWith("description { menuCategory { } }"))
     fun creativeCategory(data: ItemCreativeCategory.() -> Unit) {
         creativeCategoryData = (creativeCategoryData ?: ItemCreativeCategory()).apply(data)
     }
@@ -250,7 +251,7 @@ class BehItemComponents : MonsteraRawFile() {
      */
     @OptIn(MonsteraBuildSetter::class)
     fun enchantable(data: ItemEnchantable.() -> Unit) {
-        enchantableData = (enchantableData ?: ItemEnchantable().apply(data))
+        enchantableData = (enchantableData ?: ItemEnchantable()).apply(data)
     }
 
     @SerializedName("minecraft:entity_placer")
@@ -272,7 +273,7 @@ class BehItemComponents : MonsteraRawFile() {
      */
     @OptIn(MonsteraBuildSetter::class)
     fun entityPlacer(data: ItemEntityPlacer.() -> Unit) {
-        entityPlacerData = (entityPlacerData ?: ItemEntityPlacer().apply(data))
+        entityPlacerData = (entityPlacerData ?: ItemEntityPlacer()).apply(data)
     }
 
     @SerializedName("minecraft:food")
@@ -304,7 +305,7 @@ class BehItemComponents : MonsteraRawFile() {
      */
     @OptIn(MonsteraBuildSetter::class)
     fun food(data: ItemFood.() -> Unit) {
-        foodData = (foodData ?: ItemFood().apply(data))
+        foodData = (foodData ?: ItemFood()).apply(data)
     }
 
     @SerializedName("minecraft:fuel")
@@ -324,7 +325,7 @@ class BehItemComponents : MonsteraRawFile() {
      */
     @OptIn(MonsteraBuildSetter::class)
     fun fuel(data: ItemFuel.() -> Unit) {
-        fuelData = (fuelData ?: ItemFuel().apply(data))
+        fuelData = (fuelData ?: ItemFuel()).apply(data)
     }
 
     /**
@@ -547,7 +548,7 @@ class BehItemComponents : MonsteraRawFile() {
     }
 
     /**
-     * Determines which animation plays when using an item.
+     * Determines which animation plays when using an item, see [ItemUseAnimation].
      */
     @SerializedName("minecraft:use_animation")
     @Expose
@@ -596,8 +597,249 @@ class BehItemComponents : MonsteraRawFile() {
         wearableData = (wearableData ?: ItemWearable()).apply(data)
     }
 
-    @SerializedName("tags")
+    @SerializedName("minecraft:bundle_interaction")
     @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var bundleInteractionData: ItemBundleInteraction? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Adds bundle interactions and tooltips, requires [storageItem].
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun bundleInteraction(numViewableSlots: Int? = null) {
+        bundleInteractionData = ItemBundleInteraction().apply { this.numViewableSlots = numViewableSlots }
+    }
+
+    @SerializedName("minecraft:compostable")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var compostableData: ItemCompostable? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Makes the item compostable, chance from 1 - 100.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun compostable(compostingChance: Int) {
+        compostableData = ItemCompostable().apply { this.compostingChance = compostingChance }
+    }
+
+    @SerializedName("minecraft:damage_absorption")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var damageAbsorptionData: ItemDamageAbsorption? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Damage absorbed by the item instead of the wearer, requires [durability] and [wearable].
+     *
+     * `damageAbsorption("fall", "fire")`
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun damageAbsorption(vararg cause: String) {
+        damageAbsorptionData = ItemDamageAbsorption().apply { absorbableCauses = cause.toMutableList() }
+    }
+
+    @SerializedName("minecraft:durability_sensor")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var durabilitySensorData: ItemDurabilitySensor? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Emits effects when the item receives damage, requires [durability].
+     *
+     * ```
+     * durabilitySensor {
+     *     durabilityThreshold {
+     *         durability = 5
+     *         soundEvent = "random.break"
+     *     }
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun durabilitySensor(data: ItemDurabilitySensor.() -> Unit) {
+        durabilitySensorData = (durabilitySensorData ?: ItemDurabilitySensor()).apply(data)
+    }
+
+    @SerializedName("minecraft:dyeable")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var dyeableData: ItemDyeable? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the item to be dyed.
+     *
+     * ```
+     * dyeable {
+     *     defaultColor("#ffffff")
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun dyeable(data: ItemDyeable.() -> Unit) {
+        dyeableData = (dyeableData ?: ItemDyeable()).apply(data)
+    }
+
+    @SerializedName("minecraft:fire_resistant")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var fireResistantData: ItemFireResistant? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Determines whether the item is immune to burning in fire or lava.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun fireResistant(value: Boolean = true) {
+        fireResistantData = ItemFireResistant().apply { this.value = value }
+    }
+
+    @SerializedName("minecraft:kinetic_weapon")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var kineticWeaponData: ItemKineticWeapon? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Deals damage based on the velocity of the user and the target while in use.
+     *
+     * ```
+     * kineticWeapon {
+     *     delay = 10
+     *     reach(min = 2, max = 4.5)
+     *     damageMultiplier = 0.7
+     *     damageConditions {
+     *         maxDuration = 200
+     *         minRelativeSpeed = 4.6
+     *     }
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun kineticWeapon(data: ItemKineticWeapon.() -> Unit) {
+        kineticWeaponData = (kineticWeaponData ?: ItemKineticWeapon()).apply(data)
+    }
+
+    @SerializedName("minecraft:piercing_weapon")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var piercingWeaponData: ItemPiercingWeapon? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Damages all entities in a straight line along the view vector.
+     *
+     * ```
+     * piercingWeapon {
+     *     reach(min = 2, max = 4.5)
+     *     hitboxMargin = 0.25
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun piercingWeapon(data: ItemPiercingWeapon.() -> Unit) {
+        piercingWeaponData = (piercingWeaponData ?: ItemPiercingWeapon()).apply(data)
+    }
+
+    /**
+     * The base rarity which defines the color of the item name, see [ItemRarity].
+     */
+    @SerializedName("minecraft:rarity")
+    @Expose
+    var rarity: String? = null
+
+    @SerializedName("minecraft:storage_item")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var storageItemData: ItemStorageItem? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Allows the item to store other items.
+     *
+     * ```
+     * storageItem {
+     *     maxSlots = 64
+     *     allowNestedStorageItems = true
+     *     bannedItems = mutableListOf("minecraft:shulker_box")
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun storageItem(data: ItemStorageItem.() -> Unit) {
+        storageItemData = (storageItemData ?: ItemStorageItem()).apply(data)
+    }
+
+    @SerializedName("minecraft:storage_weight_limit")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var storageWeightLimitData: ItemStorageWeightLimit? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Maximum weight a storage item can hold, maximum 64.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun storageWeightLimit(maxWeightLimit: Int = 64) {
+        storageWeightLimitData = ItemStorageWeightLimit().apply { this.maxWeightLimit = maxWeightLimit }
+    }
+
+    @SerializedName("minecraft:storage_weight_modifier")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var storageWeightModifierData: ItemStorageWeightModifier? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Weight of this item inside of a storage item.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun storageWeightModifier(weightInStorageItem: Int = 4) {
+        storageWeightModifierData = ItemStorageWeightModifier().apply { this.weightInStorageItem = weightInStorageItem }
+    }
+
+    @SerializedName("minecraft:swing_duration")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var swingDurationData: ItemSwingDuration? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Duration of the swing animation in seconds, visuals only.
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun swingDuration(seconds: Number) {
+        swingDurationData = ItemSwingDuration().apply { this.value = seconds }
+    }
+
+    @SerializedName("minecraft:swing_sounds")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var swingSoundsData: ItemSwingSounds? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Overrides the swing sounds of the user.
+     *
+     * ```
+     * swingSounds {
+     *     attackHit = "item.spear.attack_hit"
+     *     attackMiss = "item.spear.attack_miss"
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun swingSounds(data: ItemSwingSounds.() -> Unit) {
+        swingSoundsData = (swingSoundsData ?: ItemSwingSounds()).apply(data)
+    }
+
+    @SerializedName("minecraft:tags")
+    @Expose
+    @JsonAdapter(ItemTagsAdapter::class)
     var tags: MutableList<String>? = null
         @MonsteraBuildSetter set
 

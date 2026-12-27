@@ -6,7 +6,7 @@ enum class SoundCategory {
     @SerializedName("weather")
     WEATHER,
 
-    @SerializedName("weather")
+    @SerializedName("block")
     BLOCK,
 
     @SerializedName("bucket")
@@ -31,7 +31,10 @@ enum class SoundCategory {
     RECORD,
 
     @SerializedName("neutral")
-    NEUTRAL;
+    NEUTRAL,
+
+    @SerializedName("ambient")
+    AMBIENT;
 
     override fun toString(): String {
         return super.toString().lowercase()

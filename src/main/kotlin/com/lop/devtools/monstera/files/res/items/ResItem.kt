@@ -15,6 +15,13 @@ import com.lop.devtools.monstera.files.sanitiseFilename
 import com.lop.devtools.monstera.getMonsteraLogger
 import java.nio.file.Path
 
+/**
+ * Resource pack item file.
+ *
+ * Current format versions no longer use resource pack item files, the icon is defined by the
+ * `minecraft:icon` component of the behaviour item.
+ */
+@Deprecated("Resource pack items are no longer used by Minecraft, use the icon component of the behaviour item")
 class ResItem : MonsteraBuildableFile, MonsteraRawFile() {
     override fun build(filename: String, path: Path?, version: String?): Result<Path> {
         val selPath = path ?: Addon.active?.config?.paths?.resItem ?: run {

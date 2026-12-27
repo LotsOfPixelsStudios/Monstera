@@ -91,6 +91,33 @@ class ResEntity: MonsteraBuildableFile, MonsteraRawFile() {
         @Expose
         var enableAttachables: Boolean? = null
 
+        /**
+         * hides the armor worn by the entity, overrides the rendering settings of [enableAttachables]
+         */
+        @SerializedName("hide_armor")
+        @Expose
+        var hideArmor: Boolean? = null
+
+        /**
+         * if true, the held item is rendered fully lit, otherwise it depends on the surrounding lighting
+         */
+        @SerializedName("held_item_ignores_lighting")
+        @Expose
+        var heldItemIgnoresLighting: Boolean? = null
+
+        /**
+         * scales the held item, either a number or a molang expression (String), must resolve to a value
+         * greater than zero
+         *
+         * ```
+         * heldItemScale = 2.5
+         * heldItemScale = "variable.held_item_scale"
+         * ```
+         */
+        @SerializedName("held_item_scale")
+        @Expose
+        var heldItemScale: Any? = null
+
         @SerializedName("materials")
         @Expose
         var materialsData: MutableMap<String, String>? = null
@@ -241,11 +268,17 @@ class ResEntity: MonsteraBuildableFile, MonsteraRawFile() {
             @MonsteraBuildSetter set
 
         /**
+         * defines locators of the entity, can be called multiple times
          *
+         * ```
+         * locators {
+         *     lead("head", arrayListOf(0.0f, 14.0f, -6.0f))
+         * }
+         * ```
          */
         @OptIn(MonsteraBuildSetter::class)
         fun locators(data: ResEntityLocators.() -> Unit) {
-            locatorsData = (locatorsData ?: ResEntityLocators().apply(data))
+            locatorsData = (locatorsData ?: ResEntityLocators()).apply(data)
         }
 
         @SerializedName("spawn_egg")

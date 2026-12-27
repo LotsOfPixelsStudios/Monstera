@@ -26,7 +26,7 @@ class BehItem : MonsteraBuildableFile, MonsteraRawFile() {
             selPath,
             sanitiseFilename(filename, "json"),
             FileHeader(
-                version ?: Addon.active?.config?.formatVersions?.behItem ?: "1.50.0",
+                version ?: Addon.active?.config?.formatVersions?.behItem ?: "1.26.70",
                 this
             )
         )
@@ -77,11 +77,17 @@ class BehItem : MonsteraBuildableFile, MonsteraRawFile() {
      *
      * Block Placer
      *
+     * Bundle Interaction
+     *
      * Can Destroy In Creative
+     *
+     * Compostable
      *
      * Cooldown
      *
      * Damage
+     *
+     * Damage Absorption
      *
      * Digger
      *
@@ -89,9 +95,15 @@ class BehItem : MonsteraBuildableFile, MonsteraRawFile() {
      *
      * Durability
      *
+     * Durability Sensor
+     *
+     * Dyeable
+     *
      * Enchantable
      *
      * Entity Placer
+     *
+     * Fire Resistant
      *
      * Food
      *
@@ -107,11 +119,17 @@ class BehItem : MonsteraBuildableFile, MonsteraRawFile() {
      *
      * Interact Button
      *
+     * Kinetic Weapon
+     *
      * Liquid Clipped
      *
      * Max Stack Size
      *
+     * Piercing Weapon
+     *
      * Projectile
+     *
+     * Rarity
      *
      * Record
      *
@@ -122,6 +140,16 @@ class BehItem : MonsteraBuildableFile, MonsteraRawFile() {
      * Should Despawn
      *
      * Stacked By Data
+     *
+     * Storage Item
+     *
+     * Storage Weight Limit
+     *
+     * Storage Weight Modifier
+     *
+     * Swing Duration
+     *
+     * Swing Sounds
      *
      * Tags
      *
@@ -159,7 +187,7 @@ class BehItem : MonsteraBuildableFile, MonsteraRawFile() {
         /**
          * ```
          * category = Category.EQUIPMENT
-         * group = "itemGroup.name.chestplate"
+         * group = "minecraft:itemGroup.name.chestplate"
          * isHiddenInCommands = true
          * ```
          */
@@ -211,83 +239,103 @@ object ItemCategory {
 }
 
 object ItemGroup {
-    const val ANVIL = "itemGroup.name.anvil"
-    const val ARROW = "itemGroup.name.arrow"
-    const val AXE = "itemGroup.name.axe"
-    const val BANNER = "itemGroup.name.banner"
-    const val BANNER_PATTERN = "itemGroup.name.banner_pattern"
-    const val BED = "itemGroup.name.bed"
-    const val BOAT = "itemGroup.name.boat"
-    const val BOOTS = "itemGroup.name.boots"
-    const val BUTTONS = "itemGroup.name.buttons"
-    const val CANDLES = "itemGroup.name.candles"
-    const val CHALKBOARD = "itemGroup.name.chalkboard"
-    const val CHEST = "itemGroup.name.chest"
-    const val CHESTBOAT = "itemGroup.name.chestboat"
-    const val CHESTPLATE = "itemGroup.name.chestplate"
-    const val CONCRETE = "itemGroup.name.concrete"
-    const val CONCRETE_POWDER = "itemGroup.name.concretePowder"
-    const val COOKED_FOOD = "itemGroup.name.cookedFood"
-    const val COPPER = "itemGroup.name.copper"
-    const val CORAL = "itemGroup.name.coral"
-    const val CORAL_DECORATIONS = "itemGroup.name.coral_decorations"
-    const val CROP = "itemGroup.name.crop"
-    const val DOOR = "itemGroup.name.door"
-    const val DYE = "itemGroup.name.dye"
-    const val ENCHANTED_BOOK = "itemGroup.name.enchantedBook"
-    const val FENCE = "itemGroup.name.fence"
-    const val FENCE_GATE = "itemGroup.name.fenceGate"
-    const val FIREWORK = "itemGroup.name.firework"
-    const val FIREWORK_STARS = "itemGroup.name.fireworkStars"
-    const val FLOWER = "itemGroup.name.flower"
-    const val GLASS = "itemGroup.name.glass"
-    const val GLASS_PANE = "itemGroup.name.glassPane"
-    const val GLAZED_TERRACOTTA = "itemGroup.name.glazedTerracotta"
-    const val GOAT_HORN = "itemGroup.name.goatHorn"
-    const val GRASS = "itemGroup.name.grass"
-    const val HANGING_SIGN = "itemGroup.name.hanging_sign"
-    const val HELMET = "itemGroup.name.helmet"
-    const val HOE = "itemGroup.name.hoe"
-    const val HORSE_ARMOR = "itemGroup.name.horseArmor"
-    const val LEAVES = "itemGroup.name.leaves"
-    const val LEGGINGS = "itemGroup.name.leggings"
-    const val LINGERING_POTION = "itemGroup.name.lingeringPotion"
-    const val LOG = "itemGroup.name.log"
-    const val MINECART = "itemGroup.name.minecart"
-    const val MISC_FOOD = "itemGroup.name.miscFood"
-    const val MOB_EGG = "itemGroup.name.mobEgg"
-    const val MONSTER_STONE_EGG = "itemGroup.name.monsterStoneEgg"
-    const val MUSHROOM = "itemGroup.name.mushroom"
-    const val NETHER_WART_BLOCK = "itemGroup.name.netherWartBlock"
-    const val ORE = "itemGroup.name.ore"
-    const val PERMISSION = "itemGroup.name.permission"
-    const val PICKAXE = "itemGroup.name.pickaxe"
-    const val PLANKS = "itemGroup.name.planks"
-    const val POTION = "itemGroup.name.potion"
-    const val POTTERY_SHERDS = "itemGroup.name.potterySherds"
-    const val PRESSURE_PLATE = "itemGroup.name.pressurePlate"
-    const val RAIL = "itemGroup.name.rail"
-    const val RAW_FOOD = "itemGroup.name.rawFood"
-    const val RECORD = "itemGroup.name.record"
-    const val SANDSTONE = "itemGroup.name.sandstone"
-    const val SAPLING = "itemGroup.name.sapling"
-    const val SCULK = "itemGroup.name.sculk"
-    const val SEED = "itemGroup.name.seed"
-    const val SHOVEL = "itemGroup.name.shovel"
-    const val SHULKER_BOX = "itemGroup.name.shulkerBox"
-    const val SIGN = "itemGroup.name.sign"
-    const val SKULL = "itemGroup.name.skull"
-    const val SLAB = "itemGroup.name.slab"
-    const val SMITHING_TEMPLATES = "itemGroup.name.smithing_templates"
-    const val SPLASH_POTION = "itemGroup.name.splashPotion"
-    const val STAINED_CLAY = "itemGroup.name.stainedClay"
-    const val STAIRS = "itemGroup.name.stairs"
-    const val STONE = "itemGroup.name.stone"
-    const val STONE_BRICK = "itemGroup.name.stoneBrick"
-    const val SWORD = "itemGroup.name.sword"
-    const val TRAPDOOR = "itemGroup.name.trapdoor"
-    const val WALLS = "itemGroup.name.walls"
-    const val WOOD = "itemGroup.name.wood"
-    const val WOOL = "itemGroup.name.wool"
-    const val WOOL_CARPET = "itemGroup.name.woolCarpet"
+    const val ANVIL = "minecraft:itemGroup.name.anvil"
+    const val ARROW = "minecraft:itemGroup.name.arrow"
+    const val AXE = "minecraft:itemGroup.name.axe"
+    const val BANNER = "minecraft:itemGroup.name.banner"
+    const val BANNER_PATTERN = "minecraft:itemGroup.name.banner_pattern"
+    const val BED = "minecraft:itemGroup.name.bed"
+    const val BOAT = "minecraft:itemGroup.name.boat"
+    const val BOOTS = "minecraft:itemGroup.name.boots"
+    const val BUTTONS = "minecraft:itemGroup.name.buttons"
+    const val CANDLES = "minecraft:itemGroup.name.candles"
+    const val CHALKBOARD = "minecraft:itemGroup.name.chalkboard"
+    const val CHEST = "minecraft:itemGroup.name.chest"
+    const val CHESTBOAT = "minecraft:itemGroup.name.chestboat"
+    const val CHESTPLATE = "minecraft:itemGroup.name.chestplate"
+    const val CONCRETE = "minecraft:itemGroup.name.concrete"
+    const val CONCRETE_POWDER = "minecraft:itemGroup.name.concretePowder"
+    const val COOKED_FOOD = "minecraft:itemGroup.name.cookedFood"
+    const val COPPER = "minecraft:itemGroup.name.copper"
+    const val CORAL = "minecraft:itemGroup.name.coral"
+    const val CORAL_DECORATIONS = "minecraft:itemGroup.name.coral_decorations"
+    const val CROP = "minecraft:itemGroup.name.crop"
+    const val DOOR = "minecraft:itemGroup.name.door"
+    const val DYE = "minecraft:itemGroup.name.dye"
+    const val ENCHANTED_BOOK = "minecraft:itemGroup.name.enchantedBook"
+    const val FENCE = "minecraft:itemGroup.name.fence"
+    const val FENCE_GATE = "minecraft:itemGroup.name.fenceGate"
+    const val FIREWORK = "minecraft:itemGroup.name.firework"
+    const val FIREWORK_STARS = "minecraft:itemGroup.name.fireworkStars"
+    const val FLOWER = "minecraft:itemGroup.name.flower"
+    const val GLASS = "minecraft:itemGroup.name.glass"
+    const val GLASS_PANE = "minecraft:itemGroup.name.glassPane"
+    const val GLAZED_TERRACOTTA = "minecraft:itemGroup.name.glazedTerracotta"
+    const val GOAT_HORN = "minecraft:itemGroup.name.goatHorn"
+    const val GRASS = "minecraft:itemGroup.name.grass"
+    const val HANGING_SIGN = "minecraft:itemGroup.name.hanging_sign"
+    const val HELMET = "minecraft:itemGroup.name.helmet"
+    const val HOE = "minecraft:itemGroup.name.hoe"
+    const val HORSE_ARMOR = "minecraft:itemGroup.name.horseArmor"
+    const val LEAVES = "minecraft:itemGroup.name.leaves"
+    const val LEGGINGS = "minecraft:itemGroup.name.leggings"
+    const val LINGERING_POTION = "minecraft:itemGroup.name.lingeringPotion"
+    const val LOG = "minecraft:itemGroup.name.log"
+    const val MINECART = "minecraft:itemGroup.name.minecart"
+    const val MISC_FOOD = "minecraft:itemGroup.name.miscFood"
+    const val MOB_EGG = "minecraft:itemGroup.name.mobEgg"
+    const val MONSTER_STONE_EGG = "minecraft:itemGroup.name.monsterStoneEgg"
+    const val MUSHROOM = "minecraft:itemGroup.name.mushroom"
+    const val NETHER_WART_BLOCK = "minecraft:itemGroup.name.netherWartBlock"
+    const val ORE = "minecraft:itemGroup.name.ore"
+    const val PERMISSION = "minecraft:itemGroup.name.permission"
+    const val PICKAXE = "minecraft:itemGroup.name.pickaxe"
+    const val PLANKS = "minecraft:itemGroup.name.planks"
+    const val POTION = "minecraft:itemGroup.name.potion"
+    const val POTTERY_SHERDS = "minecraft:itemGroup.name.potterySherds"
+    const val PRESSURE_PLATE = "minecraft:itemGroup.name.pressurePlate"
+    const val RAIL = "minecraft:itemGroup.name.rail"
+    const val RAW_FOOD = "minecraft:itemGroup.name.rawFood"
+    const val RECORD = "minecraft:itemGroup.name.record"
+    const val SANDSTONE = "minecraft:itemGroup.name.sandstone"
+    const val SAPLING = "minecraft:itemGroup.name.sapling"
+    const val SCULK = "minecraft:itemGroup.name.sculk"
+    const val SEED = "minecraft:itemGroup.name.seed"
+    const val SHOVEL = "minecraft:itemGroup.name.shovel"
+    const val SHULKER_BOX = "minecraft:itemGroup.name.shulkerBox"
+    const val SIGN = "minecraft:itemGroup.name.sign"
+    const val SKULL = "minecraft:itemGroup.name.skull"
+    const val SLAB = "minecraft:itemGroup.name.slab"
+    const val SMITHING_TEMPLATES = "minecraft:itemGroup.name.smithing_templates"
+    const val SPLASH_POTION = "minecraft:itemGroup.name.splashPotion"
+    const val STAINED_CLAY = "minecraft:itemGroup.name.stainedClay"
+    const val STAIRS = "minecraft:itemGroup.name.stairs"
+    const val STONE = "minecraft:itemGroup.name.stone"
+    const val STONE_BRICK = "minecraft:itemGroup.name.stoneBrick"
+    const val SWORD = "minecraft:itemGroup.name.sword"
+    const val TRAPDOOR = "minecraft:itemGroup.name.trapdoor"
+    const val WALLS = "minecraft:itemGroup.name.walls"
+    const val WOOD = "minecraft:itemGroup.name.wood"
+    const val WOOL = "minecraft:itemGroup.name.wool"
+    const val WOOL_CARPET = "minecraft:itemGroup.name.woolCarpet"
+}
+
+object ItemRarity {
+    const val COMMON = "common"
+    const val UNCOMMON = "uncommon"
+    const val RARE = "rare"
+    const val EPIC = "epic"
+}
+
+object ItemUseAnimation {
+    const val NONE = "none"
+    const val EAT = "eat"
+    const val DRINK = "drink"
+    const val BLOCK = "block"
+    const val BOW = "bow"
+    const val CAMERA = "camera"
+    const val CROSSBOW = "crossbow"
+    const val SPEAR = "spear"
+    const val SPYGLASS = "spyglass"
+    const val BRUSH = "brush"
 }
