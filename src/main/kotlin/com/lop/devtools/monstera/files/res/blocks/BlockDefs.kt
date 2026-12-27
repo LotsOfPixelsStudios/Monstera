@@ -99,11 +99,60 @@ class BlockDefs : MonsteraFile, InvokeBeforeEnd {
                 unsafe.general["isotropic"] = value
                 field = value
             }
+        /**
+         * not part of the current vanilla format, see [ambientOcclusionExponent]
+         */
         var brightnessGamma: Number = 1
             set(value) {
                 unsafe.general["brightness_gamma"] = value
                 field = value
             }
+
+        var ambientOcclusionExponent: Number = 1
+            set(value) {
+                unsafe.general["ambient_occlusion_exponent"] = value
+                field = value
+            }
+
+        /**
+         * carried textures per face
+         *
+         * ```
+         * carriedTextures {
+         *     up("texture")
+         *     side("texture")
+         * }
+         * ```
+         */
+        fun carriedTextures(data: BlockTextureDefinition.() -> Unit) {
+            val definition = BlockTextureDefinition().apply(data)
+            unsafe.general["carried_textures"] = definition.unsafe.getData()
+        }
+
+        /**
+         * isotropic per face, only set faces are written
+         *
+         * ```
+         * isotropic(up = true, down = true)
+         * ```
+         */
+        fun isotropic(
+            up: Boolean? = null,
+            down: Boolean? = null,
+            north: Boolean? = null,
+            south: Boolean? = null,
+            east: Boolean? = null,
+            west: Boolean? = null
+        ) {
+            unsafe.general["isotropic"] = listOf(
+                "up" to up,
+                "down" to down,
+                "north" to north,
+                "south" to south,
+                "east" to east,
+                "west" to west
+            ).mapNotNull { (face, value) -> value?.let { face to it } }.toMap()
+        }
 
         fun texture(id: String) {
             unsafe.general["textures"] = id

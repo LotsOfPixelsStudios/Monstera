@@ -11,6 +11,7 @@ import com.lop.devtools.monstera.addon.api.MonsteraExperimental
 import com.lop.devtools.monstera.addon.molang.Molang
 import com.lop.devtools.monstera.addon.molang.Query
 import com.lop.devtools.monstera.files.MonsteraBuilder
+import com.lop.devtools.monstera.files.MonsteraListFileTypeAdapter
 import com.lop.devtools.monstera.files.MonsteraMapFileTypeAdapter
 import com.lop.devtools.monstera.files.MonsteraRawFile
 import com.lop.devtools.monstera.files.sanitiseFilename
@@ -128,6 +129,97 @@ class AnimationControllers : MonsteraBuildableFile, MonsteraRawFile() {
         @Expose
         var blendTransition: Number? = null
 
+        /**
+         * resource pack only!
+         *
+         * blend rotations over the shortest path while transitioning
+         */
+        @SerializedName("blend_via_shortest_path")
+        @Expose
+        var blendViaShortestPath: Boolean? = null
+
+        /**
+         * resource pack only!
+         */
+        @SerializedName("particle_effects")
+        @Expose
+        @JsonAdapter(MonsteraListFileTypeAdapter::class)
+        var particleEffectsData: MutableList<ParticleEffect>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * resource pack only!
+         */
+        @SerializedName("sound_effects")
+        @Expose
+        @JsonAdapter(MonsteraListFileTypeAdapter::class)
+        var soundEffectsData: MutableList<SoundEffect>? = null
+            @MonsteraBuildSetter set
+
+        @SerializedName("variables")
+        @Expose
+        @JsonAdapter(MonsteraMapFileTypeAdapter::class)
+        var variablesData: MutableMap<String, StateVariable>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * resource pack only!
+         *
+         * start a particle effect when entering the state, it is terminated when the state is exited
+         *
+         * ```
+         * particleEffect("bubbles") {
+         *     locator = "bubble_particle_emitter"
+         * }
+         * ```
+         *
+         * @param effect name of the particle effect as defined in the entity resource definition
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun particleEffect(effect: String, data: ParticleEffect.() -> Unit = {}) {
+            particleEffectsData = (particleEffectsData ?: mutableListOf()).apply {
+                add(ParticleEffect(effect).apply(data))
+            }
+        }
+
+        /**
+         * resource pack only!
+         *
+         * play a sound when entering the state
+         *
+         * @param effect name of the sound effect as defined in the entity resource definition
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun soundEffect(effect: String, data: SoundEffect.() -> Unit = {}) {
+            soundEffectsData = (soundEffectsData ?: mutableListOf()).apply {
+                add(SoundEffect(effect).apply(data))
+            }
+        }
+
+        /**
+         * define a variable which only exists while this state is processed
+         *
+         * ```
+         * variable("ground_speed_curve", "query.ground_speed") {
+         *     remap(0.0, 0.2)
+         *     remap(1.0, 0.7)
+         * }
+         * ```
+         *
+         * @param name of the variable without the "variable." prefix
+         * @param input molang expression which defines the value
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun variable(name: String, input: String, data: StateVariable.() -> Unit = {}) {
+            variablesData = (variablesData ?: mutableMapOf()).apply {
+                put(name, StateVariable(input).apply(data))
+            }
+        }
+
+        fun variable(name: String, input: Molang, data: StateVariable.() -> Unit = {}) {
+            variable(name, input.data, data)
+        }
+
         @SerializedName("animations")
         @Expose
         var animations: MutableList<Any>? = null
@@ -212,6 +304,63 @@ class AnimationControllers : MonsteraBuildableFile, MonsteraRawFile() {
                     "Found onEntry/onExit Command/Event without correct prefix: '$value'," +
                             " expected: '@$value' or '/$value'"
                 )
+        }
+    }
+
+    open class ParticleEffect(
+        @SerializedName("effect")
+        @Expose
+        var effect: String
+    ) : MonsteraRawFile() {
+        /**
+         * name of the locator where the effect should be located
+         */
+        @SerializedName("locator")
+        @Expose
+        var locator: String? = null
+
+        /**
+         * molang run when the particle emitter is initialized
+         */
+        @SerializedName("pre_effect_script")
+        @Expose
+        var preEffectScript: String? = null
+
+        /**
+         * set to false to spawn the effect in the world without being bound to the actor
+         */
+        @SerializedName("bind_to_actor")
+        @Expose
+        var bindToActor: Boolean? = null
+    }
+
+    open class SoundEffect(
+        @SerializedName("effect")
+        @Expose
+        var effect: String
+    ) : MonsteraRawFile() {
+        /**
+         * name of the locator where the sound should originate from
+         */
+        @SerializedName("locator")
+        @Expose
+        var locator: String? = null
+    }
+
+    open class StateVariable(
+        @SerializedName("input")
+        @Expose
+        var input: String
+    ) : MonsteraRawFile() {
+        /**
+         * remaps the input value by linear interpolation
+         */
+        @SerializedName("remap_curve")
+        @Expose
+        var remapCurve: MutableMap<String, Number>? = null
+
+        fun remap(input: Number, output: Number) {
+            remapCurve = (remapCurve ?: mutableMapOf()).apply { put(input.toFloat().toString(), output) }
         }
     }
 }

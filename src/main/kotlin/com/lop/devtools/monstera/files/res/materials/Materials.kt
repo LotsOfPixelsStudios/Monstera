@@ -85,10 +85,34 @@ class MaterialsDef : MonsteraFile, MaterialExtensions {
         val general = mutableMapOf<String, Any>()
 
         val defines = mutableListOf<String>()
+        val removedDefines = mutableListOf<String>()
+        val states = mutableListOf<String>()
+        val addedStates = mutableListOf<String>()
+        val samplerStates = mutableListOf<Map<String, Any>>()
+        val vertexFields = mutableListOf<String>()
+        val variants = mutableMapOf<String, MaterialsDef>()
 
         override fun getData(): MutableMap<String, Any> {
             if (defines.isNotEmpty()) {
                 general["+defines"] = defines
+            }
+            if (removedDefines.isNotEmpty()) {
+                general["-defines"] = removedDefines
+            }
+            if (states.isNotEmpty()) {
+                general["states"] = states
+            }
+            if (addedStates.isNotEmpty()) {
+                general["+states"] = addedStates
+            }
+            if (samplerStates.isNotEmpty()) {
+                general["+samplerStates"] = samplerStates
+            }
+            if (vertexFields.isNotEmpty()) {
+                general["vertexFields"] = vertexFields.map { mapOf("field" to it) }
+            }
+            if (variants.isNotEmpty()) {
+                general["variants"] = variants.map { (name, variant) -> mapOf(name to variant.unsafe.getData()) }
             }
             return general
         }
@@ -102,7 +126,140 @@ class MaterialsDef : MonsteraFile, MaterialExtensions {
         unsafe.defines.addAll(enum.map { it.data })
     }
 
+    /**
+     * remove defines inherited from the parent material ("-defines")
+     */
+    fun removeDefines(vararg enum: String) {
+        unsafe.removedDefines.addAll(enum)
+    }
+
+    /**
+     * remove defines inherited from the parent material ("-defines")
+     */
+    fun removeDefines(vararg enum: MaterialDefinition) {
+        unsafe.removedDefines.addAll(enum.map { it.data })
+    }
+
+    /**
+     * replace the states of the parent material ("states")
+     */
+    fun states(vararg state: MaterialState) {
+        unsafe.states.addAll(state.map { it.data })
+    }
+
+    /**
+     * add states in addition to the ones of the parent material ("+states")
+     */
+    fun addStates(vararg state: MaterialState) {
+        unsafe.addedStates.addAll(state.map { it.data })
+    }
+
+    /**
+     * add a sampler state ("+samplerStates")
+     *
+     * ```
+     * samplerState(0, textureWrap = "Repeat")
+     * ```
+     *
+     * @param samplerIndex index of the texture the state applies to
+     * @param textureFilter "Point", "Bilinear" or "TexelAA"
+     * @param textureWrap "Clamp" or "Repeat"
+     */
+    fun samplerState(samplerIndex: Int, textureFilter: String? = null, textureWrap: String? = null) {
+        val state = mutableMapOf<String, Any>("samplerIndex" to samplerIndex)
+        textureFilter?.let { state["textureFilter"] = it }
+        textureWrap?.let { state["textureWrap"] = it }
+        unsafe.samplerStates.add(state)
+    }
+
+    /**
+     * @param path like "shaders/entity.vertex"
+     */
+    fun vertexShader(path: String) {
+        unsafe.general["vertexShader"] = path
+    }
+
+    /**
+     * @param path like "shaders/entity.fragment"
+     */
+    fun fragmentShader(path: String) {
+        unsafe.general["fragmentShader"] = path
+    }
+
+    /**
+     * @param path like "shaders/entity.geometry"
+     */
+    fun vrGeometryShader(path: String) {
+        unsafe.general["vrGeometryShader"] = path
+    }
+
+    /**
+     * @param factor like "SourceAlpha" or "One"
+     */
+    fun blendSrc(factor: String) {
+        unsafe.general["blendSrc"] = factor
+    }
+
+    /**
+     * @param factor like "OneMinusSrcAlpha" or "One"
+     */
+    fun blendDst(factor: String) {
+        unsafe.general["blendDst"] = factor
+    }
+
+    /**
+     * @param function like "Equal" or "LessEqual"
+     */
+    fun depthFunc(function: String) {
+        unsafe.general["depthFunc"] = function
+    }
+
+    /**
+     * sets "depthBias" and "depthBiasOGL"
+     */
+    fun depthBias(bias: Number, ogl: Number? = null) {
+        unsafe.general["depthBias"] = bias
+        ogl?.let { unsafe.general["depthBiasOGL"] = it }
+    }
+
+    /**
+     * sets "slopeScaledDepthBias" and "slopeScaledDepthBiasOGL"
+     */
+    fun slopeScaledDepthBias(bias: Number, ogl: Number? = null) {
+        unsafe.general["slopeScaledDepthBias"] = bias
+        ogl?.let { unsafe.general["slopeScaledDepthBiasOGL"] = it }
+    }
+
+    /**
+     * @param mode like "Line"
+     */
+    fun primitiveMode(mode: String) {
+        unsafe.general["primitiveMode"] = mode
+    }
+
+    /**
+     * @param support like "Both"
+     */
+    fun msaaSupport(support: String) {
+        unsafe.general["msaaSupport"] = support
+    }
+
+    /**
+     * define a variant of this material, like "skinning"
+     */
+    fun variant(name: String, data: MaterialsDef.() -> Unit) {
+        unsafe.variants.getOrPut(name) { MaterialsDef() }.apply(data)
+    }
+
+    @Deprecated("Does nothing without fields, pass the field names")
     fun vertexFields() {
         TODO("Not yet implemented")
+    }
+
+    /**
+     * @param field like "Position", "Normal", "UV0", "UV1", "Color" or "BoneId0"
+     */
+    fun vertexFields(vararg field: String) {
+        unsafe.vertexFields.addAll(field)
     }
 }

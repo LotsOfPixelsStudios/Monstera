@@ -12,4 +12,11 @@ class SpawnPermuteType : MonsteraRawFile() {
     @SerializedName("entity_type")
     @Expose
     var entityType: String? = null
+
+    /**
+     * the minimum number of this permutation to spawn
+     */
+    @SerializedName("min_guaranteed")
+    @Expose
+    var minGuaranteed: Int? = null
 }

@@ -44,17 +44,37 @@ class Sounds : MonsteraBuildableFile, MonsteraRawFile() {
     var entitySoundsData: EntitySpecSound? = null
         @MonsteraBuildSetter set
 
+    /**
+     * the format has no groups for individual event sounds, the events of all entries are merged
+     */
     @SerializedName("individual_event_sounds")
     @Expose
-    @JsonAdapter(MonsteraMapFileTypeAdapter::class)
+    @JsonAdapter(IndividualEventSoundsTypeAdapter::class)
     var individualEventSoundData: MutableMap<String, SoundEvents>? = null
+        @MonsteraBuildSetter set
+
+    @SerializedName("individual_named_sounds")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var individualNamedSoundData: NamedSounds? = null
         @MonsteraBuildSetter set
 
     @SerializedName("interactive_sounds")
     @Expose
-    @JsonAdapter(MonsteraMapFileTypeAdapter::class)
-    var interactiveSoundData: MutableMap<String, SoundEvents>? = null
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var interactiveData: InteractiveSounds? = null
         @MonsteraBuildSetter set
+
+    /**
+     * the block sounds of [interactiveData]
+     */
+    var interactiveSoundData: MutableMap<String, SoundEvents>?
+        get() = interactiveData?.blockSoundsData
+        @OptIn(MonsteraBuildSetter::class)
+        @MonsteraBuildSetter set(value) {
+            if (value != null || interactiveData != null)
+                interactiveData = (interactiveData ?: InteractiveSounds()).apply { blockSoundsData = value }
+        }
 
     class EntitySpecSound : MonsteraRawFile() {
         @SerializedName("entities")
@@ -137,7 +157,7 @@ class Sounds : MonsteraBuildableFile, MonsteraRawFile() {
     /**
      * 0..1
      *
-     * sound category of interactive sounds
+     * sound category of interactive sounds, written to "interactive_sounds.block_sounds"
      * @param soundIdGroups manage sound events
      * @sample sample
      */
@@ -148,6 +168,89 @@ class Sounds : MonsteraBuildableFile, MonsteraRawFile() {
                 get(name)?.apply(setting) ?: put(name, SoundEvents().apply(setting))
             }
         }
+    }
+
+    /**
+     * 0..1
+     *
+     * a single individual event sound
+     *
+     * ```
+     * individualEventSound("block.beehive.drip") {
+     *     sound = "block.beehive.drip"
+     *     volume(0.3f)
+     *     pitch(0.9f to 1f)
+     * }
+     * ```
+     *
+     * @param soundIdentifier the event, like "block.beehive.drip"
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun individualEventSound(soundIdentifier: String, settings: SoundEventSettings.() -> Unit) {
+        individualEventSoundData = (individualEventSoundData ?: mutableMapOf()).apply {
+            getOrPut("events") { SoundEvents() }.event(soundIdentifier, settings)
+        }
+    }
+
+    /**
+     * 0..1
+     *
+     * named sounds, used for example by the ambient sounds of biomes
+     *
+     * ```
+     * individualNamedSound("ambient.cave") {
+     *     sound = "ambient.cave"
+     *     volume(0.7f)
+     *     pitch(0.8f to 1f)
+     * }
+     * ```
+     *
+     * @param name the name of the sound, like "ambient.cave"
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun individualNamedSound(name: String, settings: SoundEventSettings.() -> Unit) {
+        individualNamedSoundData = (individualNamedSoundData ?: NamedSounds()).apply {
+            soundsData = (soundsData ?: mutableMapOf()).apply {
+                getOrPut(name) { SoundEventSettings() }.apply(settings)
+            }
+        }
+    }
+
+    /**
+     * 0..1
+     *
+     * interactive sounds of an entity, which depend on the block the entity interacts with
+     *
+     * ```
+     * interactiveEntitySounds("horse") {
+     *     volume(0.45f)
+     *     event(SoundEvent.STEP) { sound = "mob.horse.soft" }
+     *     event(SoundEvent.STEP, "wood") { sound = "mob.horse.wood" }
+     * }
+     * ```
+     *
+     * @param entity the entity name, like "horse"
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun interactiveEntitySounds(entity: String, settings: InteractiveEntitySound.() -> Unit) {
+        val data = interactiveData ?: InteractiveSounds().also { interactiveData = it }
+        val entitySounds = data.entitySoundsData ?: InteractiveEntitySoundGroup().also { data.entitySoundsData = it }
+        entitySounds.entitiesData = (entitySounds.entitiesData ?: mutableMapOf()).apply {
+            getOrPut(entity) { InteractiveEntitySound() }.apply(settings)
+        }
+    }
+
+    /**
+     * 0..1
+     *
+     * default interactive sounds of all entities
+     * @see interactiveEntitySounds
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun defaultInteractiveEntitySounds(settings: InteractiveEntitySound.() -> Unit) {
+        val data = interactiveData ?: InteractiveSounds().also { interactiveData = it }
+        val entitySounds = data.entitySoundsData ?: InteractiveEntitySoundGroup().also { data.entitySoundsData = it }
+        entitySounds.defaultsData = (entitySounds.defaultsData ?: InteractiveEntitySound()).apply(settings)
     }
 
     private fun sample() {
@@ -196,6 +299,86 @@ open class SoundEvents : MonsteraRawFile() {
         event(event.toString(), settings)
     }
 
+    /**
+     * volume of all events, a number or a [min, max] list
+     */
+    @SerializedName("volume")
+    @Expose
+    var volumeData: Any? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * pitch of all events, a number or a [min, max] list
+     */
+    @SerializedName("pitch")
+    @Expose
+    var pitchData: Any? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * block sounds only: name of the block sound to inherit from, like "stone"
+     */
+    @SerializedName("base")
+    @Expose
+    var base: String? = null
+
+    /**
+     * entity sounds only: sounds depending on a molang expression
+     */
+    @SerializedName("variants")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var variantsData: SoundVariants? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * entity sounds only: molang version used to evaluate the key of [variants]
+     */
+    @SerializedName("__molang_version")
+    @Expose
+    var molangVersion: Int? = null
+
+    @OptIn(MonsteraBuildSetter::class)
+    fun volume(value: Number) {
+        volumeData = value
+    }
+
+    @OptIn(MonsteraBuildSetter::class)
+    fun volume(value: Pair<Number, Number>) {
+        volumeData = toRange(value)
+    }
+
+    @OptIn(MonsteraBuildSetter::class)
+    fun pitch(value: Number) {
+        pitchData = value
+    }
+
+    @OptIn(MonsteraBuildSetter::class)
+    fun pitch(value: Pair<Number, Number>) {
+        pitchData = toRange(value)
+    }
+
+    /**
+     * 0..1
+     *
+     * ```
+     * variants("query.property('minecraft:sound_variant')") {
+     *     variant("default") {
+     *         event(SoundEvent.AMBIENT) { sound = "mob.cow.say" }
+     *     }
+     * }
+     * ```
+     *
+     * @param key molang expression that selects the variant
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun variants(key: String, settings: SoundVariants.() -> Unit) {
+        variantsData = (variantsData ?: SoundVariants()).apply {
+            this.key = key
+            settings()
+        }
+    }
+
     @OptIn(MonsteraBuildSetter::class)
     fun event(event: String, settings: SoundEventSettings.() -> Unit) {
         eventsData = (eventsData ?: mutableMapOf()).also {
@@ -228,10 +411,7 @@ open class SoundEventSettings : MonsteraRawFile() {
 
     @OptIn(MonsteraBuildSetter::class)
     fun volume(value: Pair<Number, Number>) {
-        volumeData = if (value.first == value.second)
-            value.first
-        else
-            listOf(value.first, value.second)
+        volumeData = toRange(value)
     }
 
     @OptIn(MonsteraBuildSetter::class)
@@ -241,13 +421,16 @@ open class SoundEventSettings : MonsteraRawFile() {
 
     @OptIn(MonsteraBuildSetter::class)
     fun pitch(value: Pair<Number, Number>) {
-        pitchData = if (value.first == value.second)
-            value.first
-        else
-            listOf(value.first, value.second)
+        pitchData = toRange(value)
     }
 
     fun sound(value: String) {
         sound = value
     }
 }
+
+internal fun toRange(value: Pair<Number, Number>): Any =
+    if (value.first == value.second)
+        value.first
+    else
+        listOf(value.first, value.second)

@@ -84,6 +84,6 @@ open class ResourceEntityComponents(
     }
 
     open fun build() {
-        enableAttachment?.let { unsafeRawEntity.description { enableAttachment = it } }
+        enableAttachment?.let { value -> unsafeRawEntity.description { enableAttachables = value } }
     }
 }

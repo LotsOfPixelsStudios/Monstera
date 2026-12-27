@@ -33,5 +33,6 @@ data class MaterialDefinition(val data: String) {
         val ENABLE_LIGHT = MaterialDefinition("ENABLE_LIGHT")
         val DISABLE_TINTING = MaterialDefinition("DISABLE_TINTING")
         val USE_ONLY_EMISSIVE = MaterialDefinition("USE_ONLY_EMISSIVE")
+        val USE_SKINNING = MaterialDefinition("USE_SKINNING")
     }
 }

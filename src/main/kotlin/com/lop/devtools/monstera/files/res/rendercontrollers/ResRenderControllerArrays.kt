@@ -19,6 +19,11 @@ class ResRenderControllerArrays(private val parent: ResRenderController): Monste
     var geometriesData: MutableMap<String, MutableList<String>>? = null
         @MonsteraBuildSetter set
 
+    @SerializedName("materials")
+    @Expose
+    var materialsData: MutableMap<String, MutableList<String>>? = null
+        @MonsteraBuildSetter set
+
     /**
      * add multiple textures to the render controller
      *
@@ -91,6 +96,42 @@ class ResRenderControllerArrays(private val parent: ResRenderController): Monste
             }
         }
         parent.geometry = "Array.$namespace[$query]"
+    }
+
+    /**
+     * add multiple materials to the render controller
+     *
+     * ```
+     * materials("body", Query.variant) {
+     *     add("Material.default")
+     *     add("Material.invisible")
+     * }
+     * ```
+     *
+     * @param namespace to add multiple materials with an own namespace
+     * @param query used as index into the array
+     * @param applyTo the bone(s) the material is applied to
+     */
+    fun materials(namespace: String, query: Molang, applyTo: String = "*", materials: ResObj.() -> Unit) {
+        materials(namespace, query.data, applyTo, materials)
+    }
+
+    /**
+     * add multiple materials to the render controller
+     *
+     * @param namespace to add multiple materials with an own namespace
+     * @param query used as index into the array
+     * @param applyTo the bone(s) the material is applied to
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    fun materials(namespace: String, query: String = "", applyTo: String = "*", materials: ResObj.() -> Unit) {
+        val resObj = ResObj().apply(materials)
+        materialsData = (materialsData ?: mutableMapOf()).apply {
+            get("Array.$namespace")?.addAll(resObj.list) ?: run {
+                put("Array.$namespace", resObj.list)
+            }
+        }
+        parent.material(applyTo, "Array.$namespace[$query]")
     }
 
     class ResObj {

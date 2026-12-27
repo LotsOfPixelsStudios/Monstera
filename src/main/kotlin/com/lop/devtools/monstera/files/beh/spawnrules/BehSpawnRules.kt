@@ -2,6 +2,7 @@
 
 package com.lop.devtools.monstera.files.beh.spawnrules
 
+import com.google.gson.*
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
@@ -12,11 +13,12 @@ import com.lop.devtools.monstera.files.*
 import com.lop.devtools.monstera.files.beh.spawnrules.conditions.*
 import com.lop.devtools.monstera.files.sanitiseFilename
 import com.lop.devtools.monstera.getMonsteraLogger
+import java.lang.reflect.Type
 import java.nio.file.Path
 
 class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
     override fun build(filename: String, path: Path?, version: String?): Result<Path> {
-        val selPath = path ?: Addon.active?.config?.paths?.behBlocks ?: run {
+        val selPath = path ?: Addon.active?.config?.paths?.behSpawnRules ?: run {
             getMonsteraLogger(this.javaClass.name).error("Could not Resolve a path for spawn rule file '$filename' as no addon was initialized!")
             return Result.failure(Error("Could not Resolve a path for spawn rule file '$filename' as no addon was initialized!"))
         }
@@ -74,7 +76,7 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
 
     @SerializedName("conditions")
     @Expose
-    @JsonAdapter(MonsteraListFileTypeAdapter::class)
+    @JsonAdapter(SpawnConditionListTypeAdapter::class)
     var conditionsData: MutableList<Condition>? = null
         @MonsteraBuildSetter set
 
@@ -118,6 +120,14 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
             weightData = SpawnWeight().apply { this.default = default }
         }
 
+        @OptIn(MonsteraBuildSetter::class)
+        fun weight(default: Number, rarity: Number) {
+            weightData = SpawnWeight().apply {
+                this.default = default
+                this.rarity = rarity
+            }
+        }
+
         @SerializedName("minecraft:density_limit")
         @Expose
         @JsonAdapter(MonsteraRawFileTypeAdapter::class)
@@ -145,9 +155,50 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
         @Expose
         var spawnsOnBlockPreventedFilterData: MutableList<String>? = null
 
+        /**
+         * blocks in object form, they are appended to [spawnsOnBlockFilter]
+         */
+        var spawnsOnBlockDescriptors: MutableList<SpawnBlockDescriptor>? = null
+
+        /**
+         * blocks in object form, they are appended to [spawnsOnBlockPreventedFilterData]
+         */
+        var spawnsOnBlockPreventedDescriptors: MutableList<SpawnBlockDescriptor>? = null
+
+        /**
+         * add a block to "minecraft:spawns_on_block_filter" in object form, can be called multiple times
+         *
+         * ```
+         * spawnsOnBlock("minecraft:grass_block")
+         * spawnsOnBlock("minecraft:dirt", states = mapOf("dirt_type" to "coarse"))
+         * ```
+         */
+        fun spawnsOnBlock(name: String? = null, states: Map<String, Any>? = null, tags: String? = null) {
+            spawnsOnBlockDescriptors = (spawnsOnBlockDescriptors ?: mutableListOf()).apply {
+                add(SpawnBlockDescriptor().also {
+                    it.name = name
+                    it.states = states
+                    it.tags = tags
+                })
+            }
+        }
+
+        /**
+         * add a block to "minecraft:spawns_on_block_prevented_filter" in object form, can be called multiple times
+         */
+        fun spawnsOnBlockPrevented(name: String? = null, states: Map<String, Any>? = null, tags: String? = null) {
+            spawnsOnBlockPreventedDescriptors = (spawnsOnBlockPreventedDescriptors ?: mutableListOf()).apply {
+                add(SpawnBlockDescriptor().also {
+                    it.name = name
+                    it.states = states
+                    it.tags = tags
+                })
+            }
+        }
+
         @SerializedName("minecraft:spawns_above_block_filter")
         @Expose
-        @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+        @JsonAdapter(SpawnAboveBlockFilterTypeAdapter::class)
         var spawnsAboveBlockFilterData: SpawnAboveBlockFilter? = null
             @MonsteraBuildSetter set
 
@@ -169,7 +220,7 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
 
         @SerializedName("minecraft:herd")
         @Expose
-        @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+        @JsonAdapter(SpawnHerdTypeAdapter::class)
         var herdData: SpawnHerd? = null
             @MonsteraBuildSetter set
 
@@ -186,6 +237,33 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
         @OptIn(MonsteraBuildSetter::class)
         fun herd(data: SpawnHerd.() -> Unit) {
             herdData = (herdData ?: SpawnHerd()).apply(data)
+        }
+
+        /**
+         * add a herd variant, should be called multiple times. More than one herd generates an array
+         *
+         * ```
+         * addHerd {
+         *     minSize = 3
+         *     maxSize = 5
+         *     event = "minecraft:become_clownfish"
+         * }
+         * addHerd {
+         *     minSize = 2
+         *     maxSize = 6
+         *     event = "minecraft:become_blue_dory"
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun addHerd(data: SpawnHerd.() -> Unit) {
+            val herd = SpawnHerd().apply(data)
+            val first = herdData
+            if (first == null) {
+                herdData = herd
+            } else {
+                first.additionalHerds = (first.additionalHerds ?: mutableListOf()).apply { add(herd) }
+            }
         }
 
         @SerializedName("minecraft:permute_type")
@@ -307,7 +385,7 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
 
         @SerializedName("minecraft:biome_filter")
         @Expose
-        @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+        @JsonAdapter(SpawnBiomeFilterTypeAdapter::class)
         var biomeFilterData: SpawnBiomeFilter? = null
             @MonsteraBuildSetter set
 
@@ -320,6 +398,8 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
          *     //or
          *     anyOf{ }
          *     allOf{ }
+         *     noneOf{ }
+         *     isSnowCovered()
          * }
          * ```
          * Official documentation: [https://learn.microsoft.com/en-us/minecraft/...](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/entityreference/examples/definitions/nestedtables/biome_filter?view=minecraft-bedrock-stable)
@@ -350,38 +430,173 @@ class BehSpawnRules : MonsteraBuildableFile, MonsteraRawFile() {
 
         @SerializedName("minecraft:distance_filter")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var distanceFilterData: Any? = null
             @MonsteraBuildSetter set
 
+        /**
+         * ```
+         * distanceFilter {
+         *     min = 24
+         *     max = 48
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun distanceFilter(data: SpawnDistanceFilter.() -> Unit) {
+            distanceFilterData = (distanceFilterData as? SpawnDistanceFilter ?: SpawnDistanceFilter()).apply(data)
+        }
+
         @SerializedName("minecraft:is_experimental")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var isExperimentalData: Any? = null
             @MonsteraBuildSetter set
 
+        @OptIn(MonsteraBuildSetter::class)
+        fun isExperimental() {
+            isExperimentalData = SpawnIsExperimental()
+        }
+
         @SerializedName("minecraft:world_age_filter")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var worldAgeFilterData: Any? = null
             @MonsteraBuildSetter set
 
+        /**
+         * ```
+         * worldAgeFilter {
+         *     min = 6000
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun worldAgeFilter(data: SpawnWorldAgeFilter.() -> Unit) {
+            worldAgeFilterData = (worldAgeFilterData as? SpawnWorldAgeFilter ?: SpawnWorldAgeFilter()).apply(data)
+        }
+
         @SerializedName("minecraft:delay_filter")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var delayFilterData: Any? = null
             @MonsteraBuildSetter set
 
+        /**
+         * ```
+         * delayFilter {
+         *     min = 600
+         *     max = 660
+         *     identifier = "minecraft:pillager_patrol_easy"
+         *     spawnChance = 20
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun delayFilter(data: SpawnDelayFilter.() -> Unit) {
+            delayFilterData = (delayFilterData as? SpawnDelayFilter ?: SpawnDelayFilter()).apply(data)
+        }
+
         @SerializedName("minecraft:mob_event_filter")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var mobEventFilterData: Any? = null
             @MonsteraBuildSetter set
 
+        @OptIn(MonsteraBuildSetter::class)
+        fun mobEventFilter(event: String) {
+            mobEventFilterData = SpawnMobEventFilter().also { it.event = event }
+        }
+
         @SerializedName("minecraft:is_persistent")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var isPersistentData: Any? = null
             @MonsteraBuildSetter set
 
+        @OptIn(MonsteraBuildSetter::class)
+        fun isPersistent() {
+            isPersistentData = SpawnIsPersistent()
+        }
+
         @SerializedName("minecraft:player_in_village_filter")
         @Expose
+        @JsonAdapter(SpawnComponentTypeAdapter::class)
         var playerInVillageFilterData: Any? = null
             @MonsteraBuildSetter set
+
+        /**
+         * ```
+         * playerInVillageFilter {
+         *     distance = 48
+         *     villageBorderTolerance = 32
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun playerInVillageFilter(data: SpawnPlayerInVillageFilter.() -> Unit) {
+            playerInVillageFilterData = (playerInVillageFilterData as? SpawnPlayerInVillageFilter ?: SpawnPlayerInVillageFilter()).apply(data)
+        }
+
+        @SerializedName("minecraft:spawn_event")
+        @Expose
+        @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+        var spawnEventData: SpawnEvent? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * run an event on the spawned entity
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun spawnEvent(event: String) {
+            spawnEventData = SpawnEvent().also { it.event = event }
+        }
+    }
+}
+
+/**
+ * merges the block descriptors and additional keys into the generated conditions
+ */
+class SpawnConditionListTypeAdapter : JsonSerializer<List<BehSpawnRules.Condition>> {
+    override fun serialize(
+        src: List<BehSpawnRules.Condition>?,
+        typeOfSrc: Type?,
+        context: JsonSerializationContext
+    ): JsonElement {
+        if (src == null) return JsonNull.INSTANCE
+        val arr = JsonArray()
+        src.forEach { condition ->
+            val obj = context.serialize(condition)
+            if (obj is JsonObject) {
+                obj.appendBlockDescriptors(
+                    "minecraft:spawns_on_block_filter",
+                    condition.spawnsOnBlockDescriptors,
+                    context
+                )
+                obj.appendBlockDescriptors(
+                    "minecraft:spawns_on_block_prevented_filter",
+                    condition.spawnsOnBlockPreventedDescriptors,
+                    context
+                )
+                condition.additionalKeys?.forEach { (k, v) -> obj.add(k, context.serialize(v)) }
+            }
+            arr.add(obj)
+        }
+        return arr
+    }
+}
+
+/**
+ * serializes untyped components including their additional keys
+ */
+class SpawnComponentTypeAdapter : JsonSerializer<Any> {
+    override fun serialize(src: Any?, typeOfSrc: Type?, context: JsonSerializationContext): JsonElement {
+        if (src == null) return JsonNull.INSTANCE
+        val obj = context.serialize(src)
+        if (src is MonsteraRawFile && obj is JsonObject) {
+            src.additionalKeys?.forEach { (k, v) -> obj.add(k, context.serialize(v)) }
+        }
+        return obj
     }
 }
 
@@ -396,7 +611,13 @@ enum class PopulationControl {
     WATER_ANIMAL,
 
     @SerializedName("ambient")
-    AMBIENT;
+    AMBIENT,
+
+    @SerializedName("pillager")
+    PILLAGER,
+
+    @SerializedName("cat")
+    CAT;
 
     override fun toString(): String {
         return super.toString().lowercase()

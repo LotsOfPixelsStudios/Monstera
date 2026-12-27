@@ -96,7 +96,7 @@ open class Entity(
         unsafeResourceEntity.build()
 
         if (data.sounds.isNotEmpty()) {
-            addon.unsafeApplySoundData(data.sounds, getIdentifier())
+            addon.unsafeApplySoundData(data.sounds, getIdentifier(), isEntity = true)
         }
     }
 }

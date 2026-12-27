@@ -6,6 +6,7 @@ import com.google.gson.annotations.Expose
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
 import com.lop.devtools.monstera.addon.api.MonsteraBuildSetter
+import com.lop.devtools.monstera.addon.molang.Molang
 import com.lop.devtools.monstera.addon.molang.Query
 import com.lop.devtools.monstera.files.MonsteraRawFile
 import com.lop.devtools.monstera.files.MonsteraRawFileTypeAdapter
@@ -162,6 +163,143 @@ open class ResRenderController : MonsteraRawFile() {
     }
 
 
+    /**
+     * same as [onFireColor] but each channel can be a molang expression, use "this" to keep the current value
+     *
+     * note: reading [onFireColorData] values as Number will fail if set by this function
+     */
+    fun onFireColor(r: String, g: String, b: String, a: String) {
+        onFireColorData = expressionColor(r, g, b, a)
+    }
+
+    /**
+     * same as [onHurtColor] but each channel can be a molang expression, use "this" to keep the current value
+     *
+     * ```
+     * onHurtColor("this", "this", "this", "query.death_ticks > 1.0 ? variable.death_alpha : this")
+     * ```
+     *
+     * note: reading [isHurtColorData] values as Number will fail if set by this function
+     */
+    fun onHurtColor(r: String, g: String, b: String, a: String) {
+        isHurtColorData = expressionColor(r, g, b, a)
+    }
+
+    //the public map types are kept for backwards compatibility, gson serializes the values by their runtime type
+    @Suppress("UNCHECKED_CAST")
+    private fun expressionColor(r: String, g: String, b: String, a: String): MutableMap<String, Number> =
+        mutableMapOf<String, Any>("r" to r, "g" to g, "b" to b, "a" to a) as MutableMap<String, Number>
+
+    @SerializedName("color")
+    @Expose
+    var colorData: MutableMap<String, Any>? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * the color the model is tinted with, 0..1
+     *
+     * @param r 0.0f to 1.0f
+     * @param g 0.0f to 1.0f
+     * @param b 0.0f to 1.0f
+     * @param a 0.0f to 1.0f
+     */
+    fun color(r: Number, g: Number, b: Number, a: Number) {
+        colorData = mutableMapOf("r" to r, "g" to g, "b" to b, "a" to a)
+    }
+
+    /**
+     * the color the model is tinted with, each channel can be a molang expression
+     *
+     * ```
+     * color(
+     *     "query.armor_color_slot(4, 0)",
+     *     "query.armor_color_slot(4, 1)",
+     *     "query.armor_color_slot(4, 2)",
+     *     "query.armor_color_slot(4, 3)"
+     * )
+     * ```
+     */
+    fun color(r: String, g: String, b: String, a: String) {
+        colorData = mutableMapOf("r" to r, "g" to g, "b" to b, "a" to a)
+    }
+
+    /**
+     * the color the model is tinted with
+     *
+     * @param color a java.awt.Color to choose from
+     */
+    fun color(color: Color) {
+        color(
+            color.red   / 255.0,
+            color.green / 255.0,
+            color.blue  / 255.0,
+            color.alpha / 255.0
+        )
+    }
+
+    /**
+     * render the model without any lighting applied
+     */
+    @SerializedName("ignore_lighting")
+    @Expose
+    var ignoreLighting: Boolean? = null
+
+    @SerializedName("filter_lighting")
+    @Expose
+    var filterLighting: Boolean? = null
+
+    /**
+     * factor the light color is multiplied with, e.g. 1.8 for a brighter model
+     */
+    @SerializedName("light_color_multiplier")
+    @Expose
+    var lightColorMultiplier: Number? = null
+
+    @SerializedName("rebuild_animation_matrices")
+    @Expose
+    var rebuildAnimationMatrices: Boolean? = null
+
+    @SerializedName("part_visibility")
+    @Expose
+    var partVisibilityData: MutableList<MutableMap<String, Any>>? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * show or hide bones of the geometry, later entries override earlier ones
+     *
+     * ```
+     * partVisibility("*", false)
+     * partVisibility("head", "query.is_saddled")
+     * ```
+     *
+     * @param part name of the bone, "*" can be used as wildcard
+     */
+    fun partVisibility(part: String, visible: Boolean) {
+        addPartVisibility(part, visible)
+    }
+
+    /**
+     * @param part name of the bone, "*" can be used as wildcard
+     * @param condition molang expression, the part is visible if it evaluates to true
+     */
+    fun partVisibility(part: String, condition: String) {
+        addPartVisibility(part, condition)
+    }
+
+    /**
+     * @param part name of the bone, "*" can be used as wildcard
+     * @param condition molang expression, the part is visible if it evaluates to true
+     */
+    fun partVisibility(part: String, condition: Molang) {
+        addPartVisibility(part, condition.data)
+    }
+
+    private fun addPartVisibility(part: String, value: Any) {
+        partVisibilityData = (partVisibilityData ?: mutableListOf()).apply {
+            add(mutableMapOf(part to value))
+        }
+    }
+
     @SerializedName("overlay_color")
     @Expose
     var overlayColorData: MutableMap<String, String>? = null
@@ -189,6 +327,13 @@ open class ResRenderController : MonsteraRawFile() {
             "b" to b,
             "a" to a
         )
+    }
+
+    /**
+     * 0..1, see [overlayColor] for the usage of queries
+     */
+    fun overlayColor(r: Number, g: Number, b: Number, a: Number) {
+        overlayColor(r.toString(), g.toString(), b.toString(), a.toString())
     }
 
     /**

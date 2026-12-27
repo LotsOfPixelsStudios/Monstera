@@ -87,6 +87,9 @@ class ResEntitySpawnEgg: MonsteraRawFile() {
      * @param overlayColor: details of the egg texture like ("#2E6854")
      */
     fun eggByColor(baseColor: Color, overlayColor: Color) {
-        eggByColor("#${Integer.toHexString(baseColor.rgb)}", "#${Integer.toHexString(overlayColor.rgb)}")
+        eggByColor(toHex(baseColor), toHex(overlayColor))
     }
+
+    //minecraft expects "#RRGGBB", the alpha channel of Color.rgb has to be removed
+    private fun toHex(color: Color): String = "#%06X".format(color.rgb and 0xFFFFFF)
 }

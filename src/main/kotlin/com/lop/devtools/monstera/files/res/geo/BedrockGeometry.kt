@@ -10,5 +10,7 @@ data class BedrockGeometry(
     val formatVersion: String,
     @SerializedName("minecraft:geometry")
     @Expose
-    val geometry: ArrayList<GeometryData>
+    val geometry: ArrayList<GeometryData>,
+    @Expose
+    var debug: Boolean? = null
 )

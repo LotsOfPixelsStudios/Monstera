@@ -220,7 +220,7 @@ class MinecraftAddonPaths(
 
 class MinecraftFormatVersions(
     var behEntity: String = "1.26.70",
-    var behItem: String = "1.10.0",
+    var behItem: String = "1.26.70",
     var behAnim: String = "1.8.0",
     var behBlock: String = "1.21.70",
     var resBlock: String = "1.21.40",
@@ -385,7 +385,7 @@ class Config(
         var behEntity: String = targetMcVersion,
         var resEntity: String = "1.10.0",
         var resItem: String = "1.10.0",
-        var behItem: String = "1.20.50",
+        var behItem: String = "1.26.70",
         var behAnimation: String = "1.8.0",
         var behBlock: String = targetMcVersion,
         var resBlock: String = "1.21.40",

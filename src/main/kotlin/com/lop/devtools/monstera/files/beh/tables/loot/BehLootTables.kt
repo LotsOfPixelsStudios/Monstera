@@ -11,6 +11,7 @@ import com.lop.devtools.monstera.addon.api.MonsteraBuildableFile
 import com.lop.devtools.monstera.files.MonsteraBuilder
 import com.lop.devtools.monstera.files.MonsteraListFileTypeAdapter
 import com.lop.devtools.monstera.files.MonsteraRawFile
+import com.lop.devtools.monstera.files.beh.tables.shared.BehTableConditions
 import com.lop.devtools.monstera.files.beh.tables.shared.BehTableFun
 import com.lop.devtools.monstera.files.sanitiseFilename
 import com.lop.devtools.monstera.getMonsteraLogger
@@ -68,10 +69,17 @@ class BehLootTables: MonsteraRawFile() {
      * debug print infos and warnings
      */
     fun debug(idInfo: String) {
-        poolsData?.firstOrNull { it.rollsData == null }?.run {
+        poolsData?.firstOrNull { it.rollsData == null && it.tiersData == null }?.run {
             logger.warn("($idInfo) rolls not set - handled as implicit 0")
         }
     }
+
+    /**
+     * optional type of the table like "minecraft:chest"
+     */
+    @SerializedName("type")
+    @Expose
+    var type: String? = null
 
     @SerializedName("pools")
     @Expose
@@ -116,6 +124,70 @@ class BehLootTables: MonsteraRawFile() {
             }
         }
 
+        @SerializedName("bonus_rolls")
+        @Expose
+        var bonusRollsData: Any? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * additional rolls per luck level
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun bonusRolls(number: Int) {
+            bonusRollsData = number
+        }
+
+        @OptIn(MonsteraBuildSetter::class)
+        fun bonusRolls(min: Int, max: Int) {
+            bonusRollsData = Rolls().apply {
+                this.min = min
+                this.max = max
+            }
+        }
+
+        @SerializedName("tiers")
+        @Expose
+        var tiersData: Tiers? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * picks the entry by tier instead of by weight, used for equipment tables, replaces rolls
+         *
+         * @param initialRange the first tier is picked randomly between 1 and this value
+         * @param bonusRolls amount of chances to get a higher tier
+         * @param bonusChance chance per bonus roll to increase the tier
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun tiers(initialRange: Int? = null, bonusRolls: Int? = null, bonusChance: Number? = null) {
+            tiersData = Tiers().apply {
+                this.initialRange = initialRange
+                this.bonusRolls = bonusRolls
+                this.bonusChance = bonusChance
+            }
+        }
+
+        @SerializedName("conditions")
+        @Expose
+        var conditionData: MutableList<Any>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * the pool is only used if all conditions are met, can be called multiple times
+         *
+         * ```
+         * conditions {
+         *     conditionKilledByPlayer()
+         *     conditionRandomChance(0.5)
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun conditions(data: BehTableConditions.() -> Unit) {
+            conditionData = (conditionData ?: mutableListOf()).apply {
+                addAll(BehTableConditions().apply(data).conditionData)
+            }
+        }
+
         @SerializedName("entries")
         @Expose
         @JsonAdapter(MonsteraListFileTypeAdapter::class)
@@ -127,7 +199,7 @@ class BehLootTables: MonsteraRawFile() {
          *
          * ```
          * entry {
-         *     type = "item" //or block
+         *     type = "item" //or "loot_table" (identifier is the table path), "empty"
          *     identifier = "minecraft:golden_apple"    //or minecraft:spawn_egg
          *     weight = 20
          *     functions { }
@@ -148,6 +220,20 @@ class BehLootTables: MonsteraRawFile() {
         @SerializedName("max")
         @Expose
         var max: Int? = null
+    }
+
+    class Tiers {
+        @SerializedName("initial_range")
+        @Expose
+        var initialRange: Int? = null
+
+        @SerializedName("bonus_rolls")
+        @Expose
+        var bonusRolls: Int? = null
+
+        @SerializedName("bonus_chance")
+        @Expose
+        var bonusChance: Number? = null
     }
 
     open class Entry : MonsteraRawFile() {
@@ -172,7 +258,57 @@ class BehLootTables: MonsteraRawFile() {
          * in older monstera version the identifier field was known as "name"
          */
         @Deprecated("", ReplaceWith("identifier"))
-        var name: String? = null
+        var name: String?
+            get() = identifier
+            set(value) {
+                identifier = value
+            }
+
+        @SerializedName("count")
+        @Expose
+        var count: Int? = null
+
+        /**
+         * modifies the weight per luck level, can be negative
+         */
+        @SerializedName("quality")
+        @Expose
+        var quality: Int? = null
+
+        @SerializedName("conditions")
+        @Expose
+        var conditionData: MutableList<Any>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * the entry can only be picked if all conditions are met, can be called multiple times
+         *
+         * ```
+         * conditions {
+         *     conditionBiomeHasTag("bamboo")
+         * }
+         * ```
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun conditions(data: BehTableConditions.() -> Unit) {
+            conditionData = (conditionData ?: mutableListOf()).apply {
+                addAll(BehTableConditions().apply(data).conditionData)
+            }
+        }
+
+        @SerializedName("pools")
+        @Expose
+        @JsonAdapter(MonsteraListFileTypeAdapter::class)
+        var poolsData: MutableList<Pool>? = null
+            @MonsteraBuildSetter set
+
+        /**
+         * nested pool which is rolled if this entry is picked, can be called multiple times
+         */
+        @OptIn(MonsteraBuildSetter::class)
+        fun pool(data: Pool.() -> Unit) {
+            poolsData = (poolsData ?: mutableListOf()).apply { add(Pool().apply(data)) }
+        }
 
         /**
          * ```
@@ -202,6 +338,13 @@ class BehLootTables: MonsteraRawFile() {
          *     functionFillContainer("loot_tables/chests/simple_dungeon.json")
          *     functionExplorationMap("fortress")
          *     functionFurnaceSmelt()
+         *     functionSetPotion("water_breathing")
+         *     functionSetStewEffect(0, 3)
+         *     functionSetOminousBottleAmplifier(0, 1)
+         *     functionSetArmorTrim("copper", "flow")
+         *     functionRandomDye()
+         *     functionExplosionDecay()
+         *     withConditions({ conditionEntityProperties(onFire = true) }) { functionFurnaceSmelt() }
          * }
          * ```
          */

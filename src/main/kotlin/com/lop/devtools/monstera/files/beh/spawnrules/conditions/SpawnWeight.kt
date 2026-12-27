@@ -8,4 +8,8 @@ class SpawnWeight : MonsteraRawFile() {
     @SerializedName("default")
     @Expose
     var default: Number? = null
+
+    @SerializedName("rarity")
+    @Expose
+    var rarity: Number? = null
 }

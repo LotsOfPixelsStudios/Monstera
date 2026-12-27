@@ -10,14 +10,14 @@ import java.io.File
 open class DefaultBLock(private val parentRef: Block, private val addonRef: Addon) {
     var isotropic: Boolean = false
         set(value) {
-            BlockDefs.instance(addonRef).addDefinition(parentRef.name) {
+            BlockDefs.instance(addonRef).addDefinition(parentRef.identifier()) {
                 isotropic = value
             }
             field = value
         }
     var brightnessGamma: Number = 1
         set(value) {
-            BlockDefs.instance(addonRef).addDefinition(parentRef.name) {
+            BlockDefs.instance(addonRef).addDefinition(parentRef.identifier()) {
                 brightnessGamma = value
             }
             field = value
@@ -34,7 +34,7 @@ open class DefaultBLock(private val parentRef: Block, private val addonRef: Addo
     fun texture(path: String, name: String, face: Face) {
         TerrainTextures.instance(addonRef).addBlockTexture(name, path)
 
-        BlockDefs.instance(addonRef).addDefinition(parentRef.name) {
+        BlockDefs.instance(addonRef).addDefinition(parentRef.identifier()) {
             texture {
                 when (face) {
                     Face.ALL -> texture(name)
@@ -130,7 +130,7 @@ open class DefaultBLock(private val parentRef: Block, private val addonRef: Addo
             fileNameWithoutSuffix,
             "textures/monstera/${fileNameWithoutSuffix}"
         )
-        BlockDefs.instance(addonRef).addDefinition(parentRef.name) {
+        BlockDefs.instance(addonRef).addDefinition(parentRef.identifier()) {
             carriedTextures = fileNameWithoutSuffix
         }
     }

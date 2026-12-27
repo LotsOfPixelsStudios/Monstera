@@ -12,4 +12,25 @@ class ItemUseModifiers : MonsteraRawFile() {
     @SerializedName("movement_modifier")
     @Expose
     var movementModifier: Number? = null
+
+    /**
+     * whether vibrations are emitted when the item starts or stops being used
+     */
+    @SerializedName("emit_vibrations")
+    @Expose
+    var emitVibrations: Boolean? = null
+
+    /**
+     * sound event played when the item starts being used
+     */
+    @SerializedName("start_sound")
+    @Expose
+    var startSound: String? = null
+
+    /**
+     * "if_first" (default) or "always"
+     */
+    @SerializedName("start_using")
+    @Expose
+    var startUsing: String? = null
 }

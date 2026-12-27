@@ -21,10 +21,29 @@ open class ResSoundComp {
     @Expose
     var name: String? = null
 
+    /**
+     * legacy representation of [streamEnabled], a non-null value enables streaming
+     */
+    var stream: MutableMap<Any, Any>? = null
+        @MonsteraBuildSetter set(value) {
+            field = value
+            streamEnabled = if (value == null) null else true
+        }
+
+    /**
+     * stream the sound from disk instead of loading it into memory, used for long sounds like music
+     */
     @SerializedName("stream")
     @Expose
-    var stream: MutableMap<Any, Any>? = null
-        @MonsteraBuildSetter set
+    var streamEnabled: Boolean? = null
+
+    @SerializedName("load_on_low_memory")
+    @Expose
+    var loadOnLowMemory: Boolean? = null
+
+    @SerializedName("allow_concurrent_streaming")
+    @Expose
+    var allowConcurrentStreaming: Boolean? = null
 
     @SerializedName("volume")
     @Expose

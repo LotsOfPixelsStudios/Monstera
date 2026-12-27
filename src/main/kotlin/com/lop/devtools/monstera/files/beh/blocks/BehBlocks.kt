@@ -67,8 +67,8 @@ class BehBlocks : MonsteraBuildableFile, MonsteraRawFile() {
 
     /**
      * ```
-     * geometry()
-     * materialInstance()
+     * geometry = "identifier"
+     * materialInstance { }
      * ```
      */
     @OptIn(MonsteraBuildSetter::class)

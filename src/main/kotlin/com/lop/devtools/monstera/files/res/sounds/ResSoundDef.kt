@@ -31,7 +31,26 @@ open class ResSoundDef : MonsteraRawFile() {
     @Expose
     var minDistance: Number? = null
 
+    /**
+     * translation key of the subtitle shown for this sound, e.g. "subtitles.block.candle.crackle"
+     */
+    @SerializedName("subtitle")
+    @Expose
+    var subtitle: String? = null
 
+    /**
+     * volume applied to the whole sound definition
+     */
+    @SerializedName("volume")
+    @Expose
+    var volume: Number? = null
+
+    /**
+     * pitch applied to the whole sound definition
+     */
+    @SerializedName("pitch")
+    @Expose
+    var pitch: Number? = null
 
     /**
      * 0..1

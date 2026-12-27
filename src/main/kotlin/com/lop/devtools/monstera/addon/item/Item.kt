@@ -85,7 +85,7 @@ class Item(val name: String, val displayName: String, val addon: Addon) {
         behItem.description {
             components {
                 icon {
-                    this.texture = texture
+                    this.texture = name
                 }
             }
         }
