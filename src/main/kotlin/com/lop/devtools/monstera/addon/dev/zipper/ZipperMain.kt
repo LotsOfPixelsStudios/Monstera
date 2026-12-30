@@ -3,6 +3,7 @@ package com.lop.devtools.monstera.addon.dev.zipper
 import com.lop.devtools.monstera.Config
 import com.lop.devtools.monstera.addon.dev.addAddonDependenciesToWorldFolder
 import com.lop.devtools.monstera.files.File
+import com.lop.devtools.monstera.getMonsteraLogger
 import org.slf4j.LoggerFactory
 import java.io.File
 import kotlin.io.path.Path
@@ -11,6 +12,12 @@ fun zipWorld(
     config: Config,
     targetName: String = config.projectName
 ) {
+    if (!config.world.exists()) {
+        getMonsteraLogger("zipAddon")
+            .error("World does not exist in the config. Add it my adding \"world\": \"src/main/resources/world/template-world\"")
+        return
+    }
+
     val zipVersions = File("zipVersions")
     zipVersions.mkdir()
     //copy resource + behavior in world
