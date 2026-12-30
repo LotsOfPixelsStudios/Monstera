@@ -89,6 +89,13 @@ fun generateManifest(
                         "version" to config.scriptingServerUiVersion
                     )
                 )
+            if(config.scriptingServerNetVersion != "")
+                add(
+                    mutableMapOf(
+                        "module_name" to "@minecraft/server-net",
+                        "version" to config.scriptingServerNetVersion
+                    )
+                )
         }
     }
 

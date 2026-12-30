@@ -100,6 +100,7 @@ fun loadConfig(
             scriptingVersion = monsteraConfig.scriptingVersion ?: "",
             scriptingVanillaDataVersion = monsteraConfig.scriptingVanillaDataVersion ?: "",
             scriptingServerUiVersion = monsteraConfig.scriptingServerUiVersion ?: "",
+            scriptingServerNetVersion = monsteraConfig.scriptingServerNetVersion ?: "",
 
             comMojangPath = monsteraLocalConfig.minecraftDir?.let { Path(it) }
                 ?: Path(
@@ -183,6 +184,10 @@ class MonsteraConfig(
     var scriptingVersion: String? = SERVER_SCRIPT_VERSION,
     var scriptingVanillaDataVersion: String? = VANILLA_DATA_SCRIPT_VERSION,
     var scriptingServerUiVersion: String? = SERVER_UI_SCRIPT_VERSION,
+    /**
+     * version of "@minecraft/server-net", empty to disable; only available on Bedrock Dedicated Server
+     */
+    var scriptingServerNetVersion: String? = "",
     var scriptEntryFile: String? = "scripting/dist/src/index.js",
     var packIcon: String? = null,
     var hashFileNames: Boolean = false,
@@ -286,6 +291,10 @@ class Config(
     var scriptingVersion: String = SERVER_SCRIPT_VERSION,
     var scriptingVanillaDataVersion: String = VANILLA_DATA_SCRIPT_VERSION,
     var scriptingServerUiVersion: String = SERVER_UI_SCRIPT_VERSION,
+    /**
+     * version of "@minecraft/server-net", empty to disable; only available on Bedrock Dedicated Server
+     */
+    var scriptingServerNetVersion: String = "",
     var hashFileNames: Boolean = false,
     /**
      * don't hash or modify these file names on build
