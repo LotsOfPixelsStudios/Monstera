@@ -96,6 +96,13 @@ fun generateManifest(
                         "version" to config.scriptingServerNetVersion
                     )
                 )
+            if(config.scriptingServerAdminVersion != "")
+                add(
+                    mutableMapOf(
+                        "module_name" to "@minecraft/server-admin",
+                        "version" to config.scriptingServerAdminVersion
+                    )
+                )
         }
     }
 
