@@ -17,9 +17,9 @@ import java.util.concurrent.TimeUnit
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 
-private const val SERVER_SCRIPT_VERSION = "1.17.0"
-private const val VANILLA_DATA_SCRIPT_VERSION = "1.21.2"
-private const val SERVER_UI_SCRIPT_VERSION = "1.3.0"
+private const val SERVER_SCRIPT_VERSION = "2.12.0"
+private const val VANILLA_DATA_SCRIPT_VERSION = "1.26.70"
+private const val SERVER_UI_SCRIPT_VERSION = "2.4.0"
 
 @DslMarker
 annotation class ConfigDSL
