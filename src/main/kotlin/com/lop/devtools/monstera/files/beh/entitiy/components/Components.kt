@@ -775,8 +775,10 @@ open class Components : MonsteraRawFile() {
      * ```
      * timer {
      *     looping = false
-     *     time = 3
-     *     randomInterval = true
+     *     time = 3    //or a range: time { min = 1; max = 3 }
+     *     timeDownEvent {
+     *         event = "my_event"
+     *     }
      * }
      *```
      */
