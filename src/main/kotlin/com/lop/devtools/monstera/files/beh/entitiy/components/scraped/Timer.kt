@@ -9,6 +9,7 @@ import com.lop.devtools.monstera.files.MonsteraRawFile
 import com.lop.devtools.monstera.files.MonsteraRawFileTypeAdapter
 import com.lop.devtools.monstera.files.beh.entitiy.components.Components
 import com.lop.devtools.monstera.files.beh.entitiy.data.Subject
+import com.lop.devtools.monstera.files.beh.entitiy.data.ValueRange
 
 class Timer : MonsteraRawFile() {
     @SerializedName("looping")
@@ -17,7 +18,43 @@ class Timer : MonsteraRawFile() {
 
     @SerializedName("time")
     @Expose
-    var time: Number? = null
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var timeData: ValueRange? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * fixed time in seconds, shorthand for a [time] range where min and max are the same
+     *
+     * The time is written as an object (`{ "min": 3, "max": 3 }`), as required by entity format version 1.26.70.
+     * If an older format version needs the plain number, use `additionalKeys = mapOf("time" to 3)`
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    var time: Number?
+        get() = timeData?.min
+        set(value) {
+            timeData = value?.let {
+                ValueRange().apply {
+                    min = it
+                    max = it
+                }
+            }
+        }
+
+    /**
+     * time range in seconds
+     *
+     * ```
+     * time {
+     *     min = 1
+     *     max = 3
+     * }
+     *```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @Components.VanillaComponentMarker
+    fun time(value: ValueRange.() -> Unit) {
+        timeData = (timeData ?: ValueRange()).apply(value)
+    }
 
     @SerializedName("time_down_event")
     @Expose

@@ -104,4 +104,45 @@ class ComponentTest {
         val gson = GsonBuilder().excludeFieldsWithoutExposeAnnotation().create()
         JSONAssert.assertEquals(expected, gson.toJson(entity), false)
     }
+
+    @Test
+    fun timerTimeIsWrittenAsRange() {
+        val gson = GsonBuilder().excludeFieldsWithoutExposeAnnotation().create()
+
+        val fixed = BehEntity()
+        fixed.components {
+            timer {
+                looping = false
+                time = 0
+                timeDownEvent { event = "done" }
+            }
+        }
+        JSONAssert.assertEquals(
+            """{"components":{"minecraft:timer":{"looping":false,"time":{"min":0,"max":0},"time_down_event":{"event":"done"}}}}""",
+            gson.toJson(fixed), false
+        )
+
+        val range = BehEntity()
+        range.components {
+            timer {
+                time {
+                    min = 1
+                    max = 3
+                }
+            }
+        }
+        JSONAssert.assertEquals(
+            """{"components":{"minecraft:timer":{"time":{"min":1,"max":3}}}}""",
+            gson.toJson(range), false
+        )
+
+        val legacy = BehEntity()
+        legacy.components {
+            timer { additionalKeys = mapOf("time" to 3) }
+        }
+        JSONAssert.assertEquals(
+            """{"components":{"minecraft:timer":{"time":3}}}""",
+            gson.toJson(legacy), false
+        )
+    }
 }
