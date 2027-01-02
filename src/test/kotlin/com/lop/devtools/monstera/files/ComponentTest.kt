@@ -145,4 +145,23 @@ class ComponentTest {
             gson.toJson(legacy), false
         )
     }
+
+    @Test
+    fun canHaveEquipmentIsWrittenAsNestedComponent() {
+        val entity = BehEntity()
+        entity.components {
+            canHaveEquipment {
+                equipment {
+                    table = "loot_tables/entities/zombie_equipment.json"
+                }
+            }
+        }
+
+        val gson = GsonBuilder().excludeFieldsWithoutExposeAnnotation().create()
+        JSONAssert.assertEquals(
+            """{"components":{"minecraft:can_have_equipment":{"minecraft:equipment":{"table":"loot_tables/entities/zombie_equipment.json"}}}}""",
+            gson.toJson(entity),
+            false
+        )
+    }
 }
