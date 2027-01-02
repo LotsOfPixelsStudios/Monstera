@@ -249,10 +249,10 @@ class MonsteraLocalConfig(
     var projectPath: String? = null,
     var buildPath: String = "build",
     var minecraftDir: String? = Path(
-        System.getenv("LOCALAPPDATA") ?: "",
-        "Packages",
-        "Microsoft.MinecraftUWP_8wekyb3d8bbwe",
-        "LocalState",
+        System.getenv("APPDATA") ?: "",
+        "Minecraft Bedrock",
+        "users",
+        "shared",
         "games",
         "com.mojang"
     ).absolutePathString()
