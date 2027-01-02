@@ -3274,6 +3274,28 @@ open class Components : MonsteraRawFile() {
         equipmentData = (equipmentData ?: Equipment()).apply(value)
     }
 
+    @SerializedName("minecraft:can_have_equipment")
+    @Expose
+    @JsonAdapter(MonsteraRawFileTypeAdapter::class)
+    var canHaveEquipmentData: CanHaveEquipment? = null
+        @MonsteraBuildSetter set
+
+    /**
+     * Enables equipment on this entity and sets the equipment loot table.
+     * ```
+     * canHaveEquipment {
+     *     equipment {
+     *         table = "loot_tables/entities/zombie_equipment.json"
+     *     }
+     * }
+     * ```
+     */
+    @OptIn(MonsteraBuildSetter::class)
+    @VanillaComponentMarker
+    fun canHaveEquipment(value: CanHaveEquipment.() -> Unit) {
+        canHaveEquipmentData = (canHaveEquipmentData ?: CanHaveEquipment()).apply(value)
+    }
+
     @SerializedName("minecraft:annotation.break_door")
     @Expose
     @JsonAdapter(MonsteraRawFileTypeAdapter::class)
